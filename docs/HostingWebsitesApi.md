@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**deploy_static_site_archive_v1**](HostingWebsitesApi.md#deploy_static_site_archive_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/deploy | Deploy static site archive
 [**deploy_static_site_archive_v2**](HostingWebsitesApi.md#deploy_static_site_archive_v2) | **POST** /api/hosting/v2/accounts/{username}/websites/{domain}/deploy | Deploy static site archive
 [**generate_website_images_v1**](HostingWebsitesApi.md#generate_website_images_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate | Generate website images
+[**get_website_error_logs_v1**](HostingWebsitesApi.md#get_website_error_logs_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs | Get website error logs
 [**get_website_image_generation_result_v1**](HostingWebsitesApi.md#get_website_image_generation_result_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id} | Get website image generation result
 [**list_website_setups_v1**](HostingWebsitesApi.md#list_website_setups_v1) | **GET** /api/hosting/v1/onboardings | List website setups
 [**list_websites_v1**](HostingWebsitesApi.md#list_websites_v1) | **GET** /api/hosting/v1/websites | List websites
@@ -218,9 +219,8 @@ This endpoint allows you to deploy a static application from an archive
 file that has been uploaded to the website's directory.
 
 This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-Node.js applications, use `Create NodeJS build from archive` instead, or
-`Start Node.js build` if the archive is already uploaded. For WordPress sites,
-use `Import WordPress website`.
+Node.js applications, upload the archive with `Generate upload URL` and then call
+`Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 
 ### Example
 
@@ -243,7 +243,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.HostingWebsitesApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     domain = 'mydomain.tld' # str | Domain name
     hosting_v1_websites_deploy_archive_request = hostinger_api.HostingV1WebsitesDeployArchiveRequest() # HostingV1WebsitesDeployArchiveRequest | 
 
@@ -263,7 +263,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **domain** | **str**| Domain name | 
  **hosting_v1_websites_deploy_archive_request** | [**HostingV1WebsitesDeployArchiveRequest**](HostingV1WebsitesDeployArchiveRequest.md)|  | 
 
@@ -305,9 +305,8 @@ This endpoint allows you to deploy a static application from an archive
 file that has been uploaded to the website's directory.
 
 This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-Node.js applications, use `Create NodeJS build from archive` instead, or
-`Start Node.js build` if the archive is already uploaded. For WordPress sites,
-use `Import WordPress website`.
+Node.js applications, upload the archive with `Generate upload URL` and then call
+`Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 
 This operation is asynchronous: the 202 response means the deploy is queued, not
 finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
@@ -337,7 +336,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.HostingWebsitesApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     domain = 'mydomain.tld' # str | Domain name
     hosting_v1_websites_deploy_archive_request = hostinger_api.HostingV1WebsitesDeployArchiveRequest() # HostingV1WebsitesDeployArchiveRequest | 
 
@@ -357,7 +356,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **domain** | **str**| Domain name | 
  **hosting_v1_websites_deploy_archive_request** | [**HostingV1WebsitesDeployArchiveRequest**](HostingV1WebsitesDeployArchiveRequest.md)|  | 
 
@@ -441,7 +440,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.HostingWebsitesApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     domain = 'mydomain.tld' # str | Domain name
     hosting_v1_content_generate_images_request = hostinger_api.HostingV1ContentGenerateImagesRequest() # HostingV1ContentGenerateImagesRequest | 
 
@@ -461,7 +460,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **domain** | **str**| Domain name | 
  **hosting_v1_content_generate_images_request** | [**HostingV1ContentGenerateImagesRequest**](HostingV1ContentGenerateImagesRequest.md)|  | 
 
@@ -488,6 +487,90 @@ Name | Type | Description  | Notes
 **404** | Error response |  -  |
 **409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
 **429** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_website_error_logs_v1**
+> HostingV1WebsitesErrorLogsResource get_website_error_logs_v1(username, domain, limit=limit)
+
+Get website error logs
+
+Returns the most recent lines of the website's web server error log, such as PHP errors and
+failed requests, most recent last. Use it to find out why a website answers with an error,
+for example HTTP 500.
+
+`limit` counts lines, and one PHP fatal error takes four of them. A website with nothing
+logged returns an empty `logs` list. PHP errors are logged only while the `log_errors` PHP
+option of the website is on; turn it on by sending `{"options": {"log_errors": "On"}}` to
+PATCH /api/hosting/v1/accounts/{username}/websites/{domain}/php/options.
+
+Lines are returned as logged and can hold visitor IP addresses and request paths.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.hosting_v1_websites_error_logs_resource import HostingV1WebsitesErrorLogsResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.HostingWebsitesApi(api_client)
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
+    domain = 'mydomain.tld' # str | Domain name
+    limit = 100 # int | How many of the most recent lines to return. (optional) (default to 100)
+
+    try:
+        # Get website error logs
+        api_response = api_instance.get_website_error_logs_v1(username, domain, limit=limit)
+        print("The response of HostingWebsitesApi->get_website_error_logs_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HostingWebsitesApi->get_website_error_logs_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
+ **domain** | **str**| Domain name | 
+ **limit** | **int**| How many of the most recent lines to return. | [optional] [default to 100]
+
+### Return type
+
+[**HostingV1WebsitesErrorLogsResource**](HostingV1WebsitesErrorLogsResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -533,7 +616,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.HostingWebsitesApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     domain = 'mydomain.tld' # str | Domain name
     generation_id = '9d4f8a1e-2b3c-4d5e-8f6a-7b8c9d0e1f2a' # str | Generation ID returned when the generation was started
 
@@ -553,7 +636,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **domain** | **str**| Domain name | 
  **generation_id** | **str**| Generation ID returned when the generation was started | 
 
@@ -686,8 +769,9 @@ with you.
 Each website includes a `website_type` field describing the type of
 website detected on the underlying platform (`wordpress`, `builder`,
 `horizons`, `nodejs`, or `other`). Some fields, such as
-`vhost_type`, `username`, and `root_directory`, only apply to
-CloudLinux websites and are null for other platforms.
+`vhost_type` and `root_directory`, only apply to
+CloudLinux websites and are null for other platforms. `username` is null
+only for a website that is not on a hosting account.
 
 Use `website_types` to list only websites of a given detected type, e.g. only
 WordPress websites (`website_types=wordpress`) or only Node.js websites
@@ -722,7 +806,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
     api_instance = hostinger_api.HostingWebsitesApi(api_client)
     page = 1 # int | Page number (optional)
     per_page = 25 # int | Number of items per page (optional) (default to 25)
-    username = 'cl_user123' # str | Filter by specific username (optional)
+    username = 'u123456789' # str | Filter by hosting account username (optional)
     order_id = 123 # int | Order ID (optional)
     is_enabled = true # bool | Filter by enabled status (optional)
     domain = 'example.com' # str | Filter by domain name (case-insensitive substring match) (optional)
@@ -746,7 +830,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **int**| Page number | [optional] 
  **per_page** | **int**| Number of items per page | [optional] [default to 25]
- **username** | **str**| Filter by specific username | [optional] 
+ **username** | **str**| Filter by hosting account username | [optional] 
  **order_id** | **int**| Order ID | [optional] 
  **is_enabled** | **bool**| Filter by enabled status | [optional] 
  **domain** | **str**| Filter by domain name (case-insensitive substring match) | [optional] 
@@ -811,6 +895,12 @@ given by `datacenter_code` or the order's default datacenter when it is omitted.
 Returns 404 when the order does not exist or is not accessible to the authenticated
 client, and 409 with a `Retry-After` header while a setup for the same domain is still
 running.
+
+Returns 422 `Website limit reached` when every website slot of the order's plan is taken,
+setups in progress included; the message names the plan, its limit and how many are in
+use. List the websites (`GET /api/hosting/v1/websites`, `hosting_websites_list`) and ask
+the user whether to delete one they no longer need or to upgrade the plan. Never delete a
+website without the user's explicit consent.
 
 ### Example
 

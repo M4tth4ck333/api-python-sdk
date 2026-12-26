@@ -14,6 +14,7 @@ from hostinger_api.api.agency_hosting_files_api import AgencyHostingFilesApi
 from hostinger_api.api.agency_hosting_metrics_api import AgencyHostingMetricsApi
 from hostinger_api.api.agency_hosting_orders_api import AgencyHostingOrdersApi
 from hostinger_api.api.agency_hosting_php_api import AgencyHostingPHPApi
+from hostinger_api.api.agency_hosting_ssh_api import AgencyHostingSSHApi
 from hostinger_api.api.agency_hosting_ssl_api import AgencyHostingSSLApi
 from hostinger_api.api.agency_hosting_website_setups_api import AgencyHostingWebsiteSetupsApi
 from hostinger_api.api.agency_hosting_websites_api import AgencyHostingWebsitesApi
@@ -37,6 +38,7 @@ from hostinger_api.api.domains_portfolio_api import DomainsPortfolioApi
 from hostinger_api.api.domains_transfer_api import DomainsTransferApi
 from hostinger_api.api.domains_whois_api import DomainsWHOISApi
 from hostinger_api.api.ecommerce_discounts_api import EcommerceDiscountsApi
+from hostinger_api.api.ecommerce_integrations_api import EcommerceIntegrationsApi
 from hostinger_api.api.ecommerce_miscellaneous_api import EcommerceMiscellaneousApi
 from hostinger_api.api.ecommerce_orders_api import EcommerceOrdersApi
 from hostinger_api.api.ecommerce_payments_api import EcommercePaymentsApi
@@ -45,6 +47,7 @@ from hostinger_api.api.ecommerce_products_api import EcommerceProductsApi
 from hostinger_api.api.ecommerce_sales_channels_api import EcommerceSalesChannelsApi
 from hostinger_api.api.ecommerce_shipping_api import EcommerceShippingApi
 from hostinger_api.api.ecommerce_stores_api import EcommerceStoresApi
+from hostinger_api.api.ecommerce_taxes_api import EcommerceTaxesApi
 from hostinger_api.api.ecommerce_webhooks_api import EcommerceWebhooksApi
 from hostinger_api.api.gpu_catalog_api import GPUCatalogApi
 from hostinger_api.api.gpu_exposed_services_api import GPUExposedServicesApi
@@ -61,11 +64,13 @@ from hostinger_api.api.hosting_files_api import HostingFilesApi
 from hostinger_api.api.hosting_git_api import HostingGitApi
 from hostinger_api.api.hosting_headless_api import HostingHeadlessApi
 from hostinger_api.api.hosting_jobs_api import HostingJobsApi
+from hostinger_api.api.hosting_malware_api import HostingMalwareApi
 from hostinger_api.api.hosting_node_js_api import HostingNodeJSApi
 from hostinger_api.api.hosting_orders_api import HostingOrdersApi
 from hostinger_api.api.hosting_php_api import HostingPHPApi
 from hostinger_api.api.hosting_pocket_base_api import HostingPocketBaseApi
 from hostinger_api.api.hosting_redirects_api import HostingRedirectsApi
+from hostinger_api.api.hosting_ssh_api import HostingSSHApi
 from hostinger_api.api.hosting_ssl_api import HostingSSLApi
 from hostinger_api.api.hosting_service_notices_api import HostingServiceNoticesApi
 from hostinger_api.api.hosting_websites_api import HostingWebsitesApi
@@ -73,6 +78,7 @@ from hostinger_api.api.mail_api_tokens_api import MailAPITokensApi
 from hostinger_api.api.mail_aliases_api import MailAliasesApi
 from hostinger_api.api.mail_autoreplies_api import MailAutorepliesApi
 from hostinger_api.api.mail_catchalls_api import MailCatchallsApi
+from hostinger_api.api.mail_domains_api import MailDomainsApi
 from hostinger_api.api.mail_forwarders_api import MailForwardersApi
 from hostinger_api.api.mail_logs_api import MailLogsApi
 from hostinger_api.api.mail_mailboxes_api import MailMailboxesApi
@@ -80,6 +86,7 @@ from hostinger_api.api.mail_orders_api import MailOrdersApi
 from hostinger_api.api.mail_webhooks_api import MailWebhooksApi
 from hostinger_api.api.managed_apps_actions_api import ManagedAppsActionsApi
 from hostinger_api.api.managed_apps_applications_api import ManagedAppsApplicationsApi
+from hostinger_api.api.managed_apps_backups_api import ManagedAppsBackupsApi
 from hostinger_api.api.managed_apps_catalog_api import ManagedAppsCatalogApi
 from hostinger_api.api.managed_apps_data_centers_api import ManagedAppsDataCentersApi
 from hostinger_api.api.managed_apps_firewalls_api import ManagedAppsFirewallsApi

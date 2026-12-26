@@ -120,6 +120,12 @@ Class | Method | HTTP request | Description
 *AgencyHostingPHPApi* | [**replace_website_php_extensions_v1**](docs/AgencyHostingPHPApi.md#replace_website_php_extensions_v1) | **PUT** /api/agency-hosting/v1/websites/{website_uid}/php-settings/extensions | Replace website PHP extensions
 *AgencyHostingPHPApi* | [**replace_website_php_options_v1**](docs/AgencyHostingPHPApi.md#replace_website_php_options_v1) | **PUT** /api/agency-hosting/v1/websites/{website_uid}/php-settings/options | Replace website PHP options
 *AgencyHostingPHPApi* | [**update_website_php_version_v1**](docs/AgencyHostingPHPApi.md#update_website_php_version_v1) | **PATCH** /api/agency-hosting/v1/websites/{website_uid}/php-settings/version | Update website PHP version
+*AgencyHostingSSHApi* | [**add_website_ssh_key_v1**](docs/AgencyHostingSSHApi.md#add_website_ssh_key_v1) | **POST** /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys | Add website SSH key
+*AgencyHostingSSHApi* | [**delete_website_ssh_key_v1**](docs/AgencyHostingSSHApi.md#delete_website_ssh_key_v1) | **DELETE** /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys/{key_uuid} | Delete website SSH key
+*AgencyHostingSSHApi* | [**disable_website_ssh_password_v1**](docs/AgencyHostingSSHApi.md#disable_website_ssh_password_v1) | **PATCH** /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/disable | Disable website SSH password
+*AgencyHostingSSHApi* | [**enable_website_ssh_password_v1**](docs/AgencyHostingSSHApi.md#enable_website_ssh_password_v1) | **PATCH** /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/enable | Enable website SSH password
+*AgencyHostingSSHApi* | [**list_website_ssh_keys_v1**](docs/AgencyHostingSSHApi.md#list_website_ssh_keys_v1) | **GET** /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys | List website SSH keys
+*AgencyHostingSSHApi* | [**set_website_remote_access_mode_v1**](docs/AgencyHostingSSHApi.md#set_website_remote_access_mode_v1) | **PUT** /api/agency-hosting/v1/websites/{website_uid}/remote-access/mode | Set website remote access mode
 *AgencyHostingSSLApi* | [**get_website_ssl_status_v1**](docs/AgencyHostingSSLApi.md#get_website_ssl_status_v1) | **GET** /api/agency-hosting/v1/websites/{website_uid}/domains/{domain}/ssl/status | Get website SSL status
 *AgencyHostingSSLApi* | [**install_website_sslv1**](docs/AgencyHostingSSLApi.md#install_website_sslv1) | **POST** /api/agency-hosting/v1/websites/{website_uid}/domains/{domain}/ssl/setup | Install website SSL
 *AgencyHostingSSLApi* | [**reinstall_website_sslv1**](docs/AgencyHostingSSLApi.md#reinstall_website_sslv1) | **POST** /api/agency-hosting/v1/websites/{website_uid}/domains/{domain}/ssl/reinstall | Reinstall website SSL
@@ -146,16 +152,20 @@ Class | Method | HTTP request | Description
 *BillingPromotionsApi* | [**get_claimable_promotion_list_v1**](docs/BillingPromotionsApi.md#get_claimable_promotion_list_v1) | **GET** /api/billing/v1/promotions | Get claimable promotion list
 *BillingSubscriptionsApi* | [**disable_auto_renewal_v1**](docs/BillingSubscriptionsApi.md#disable_auto_renewal_v1) | **DELETE** /api/billing/v1/subscriptions/{subscriptionId}/auto-renewal/disable | Disable auto-renewal
 *BillingSubscriptionsApi* | [**enable_auto_renewal_v1**](docs/BillingSubscriptionsApi.md#enable_auto_renewal_v1) | **PATCH** /api/billing/v1/subscriptions/{subscriptionId}/auto-renewal/enable | Enable auto-renewal
+*BillingSubscriptionsApi* | [**estimate_subscription_upgrade_v1**](docs/BillingSubscriptionsApi.md#estimate_subscription_upgrade_v1) | **POST** /api/billing/v1/subscriptions/{subscriptionId}/upgrade/estimate | Estimate subscription upgrade
 *BillingSubscriptionsApi* | [**get_subscription_list_v1**](docs/BillingSubscriptionsApi.md#get_subscription_list_v1) | **GET** /api/billing/v1/subscriptions | Get subscription list
 *BillingSubscriptionsApi* | [**renew_subscription_v1**](docs/BillingSubscriptionsApi.md#renew_subscription_v1) | **POST** /api/billing/v1/subscriptions/{subscriptionId}/renew | Renew subscription
+*BillingSubscriptionsApi* | [**upgrade_subscription_v1**](docs/BillingSubscriptionsApi.md#upgrade_subscription_v1) | **POST** /api/billing/v1/subscriptions/{subscriptionId}/upgrade | Upgrade subscription
 *DNSPropagationApi* | [**check_dns_record_propagation_v1**](docs/DNSPropagationApi.md#check_dns_record_propagation_v1) | **GET** /api/dns/v1/propagation/{domain}/{type} | Check DNS record propagation
 *DNSSnapshotApi* | [**get_dns_snapshot_list_v1**](docs/DNSSnapshotApi.md#get_dns_snapshot_list_v1) | **GET** /api/dns/v1/snapshots/{domain} | Get DNS snapshot list
 *DNSSnapshotApi* | [**get_dns_snapshot_v1**](docs/DNSSnapshotApi.md#get_dns_snapshot_v1) | **GET** /api/dns/v1/snapshots/{domain}/{snapshotId} | Get DNS snapshot
 *DNSSnapshotApi* | [**restore_dns_snapshot_v1**](docs/DNSSnapshotApi.md#restore_dns_snapshot_v1) | **POST** /api/dns/v1/snapshots/{domain}/{snapshotId}/restore | Restore DNS snapshot
+*DNSZoneApi* | [**add_dns_record_v1**](docs/DNSZoneApi.md#add_dns_record_v1) | **POST** /api/dns/v1/zones/{domain}/records | Add DNS record
 *DNSZoneApi* | [**delete_dns_records_v1**](docs/DNSZoneApi.md#delete_dns_records_v1) | **DELETE** /api/dns/v1/zones/{domain} | Delete DNS records
 *DNSZoneApi* | [**get_dns_records_v1**](docs/DNSZoneApi.md#get_dns_records_v1) | **GET** /api/dns/v1/zones/{domain} | Get DNS records
 *DNSZoneApi* | [**reset_dns_records_v1**](docs/DNSZoneApi.md#reset_dns_records_v1) | **POST** /api/dns/v1/zones/{domain}/reset | Reset DNS records
 *DNSZoneApi* | [**update_dns_records_v1**](docs/DNSZoneApi.md#update_dns_records_v1) | **PUT** /api/dns/v1/zones/{domain} | Update DNS records
+*DNSZoneApi* | [**update_one_dns_record_v1**](docs/DNSZoneApi.md#update_one_dns_record_v1) | **PATCH** /api/dns/v1/zones/{domain}/records | Update one DNS record
 *DNSZoneApi* | [**validate_dns_records_v1**](docs/DNSZoneApi.md#validate_dns_records_v1) | **POST** /api/dns/v1/zones/{domain}/validate | Validate DNS records
 *DomainAccessVerifierVerificationsApi* | [**get_domain_verifications_direct**](docs/DomainAccessVerifierVerificationsApi.md#get_domain_verifications_direct) | **GET** /api/v2/direct/verifications/active | Get domain verifications
 *DomainsAvailabilityApi* | [**check_domain_availability_v1**](docs/DomainsAvailabilityApi.md#check_domain_availability_v1) | **POST** /api/domains/v1/availability | Check domain availability
@@ -207,39 +217,82 @@ Class | Method | HTTP request | Description
 *DomainsWHOISApi* | [**unset_default_whois_profile_v1**](docs/DomainsWHOISApi.md#unset_default_whois_profile_v1) | **DELETE** /api/domains/v1/whois/default/{whoisId} | Unset default WHOIS profile
 *EcommerceDiscountsApi* | [**create_a_discount_v1**](docs/EcommerceDiscountsApi.md#create_a_discount_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/discounts | Create a discount
 *EcommerceDiscountsApi* | [**list_discounts_v1**](docs/EcommerceDiscountsApi.md#list_discounts_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/discounts | List discounts
+*EcommerceIntegrationsApi* | [**disconnect_printful_v1**](docs/EcommerceIntegrationsApi.md#disconnect_printful_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/integrations/printful/connection | Disconnect Printful
+*EcommerceIntegrationsApi* | [**get_printful_connection_v1**](docs/EcommerceIntegrationsApi.md#get_printful_connection_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/integrations/printful/connection | Get Printful connection
+*EcommerceIntegrationsApi* | [**list_printful_product_suggestions_v1**](docs/EcommerceIntegrationsApi.md#list_printful_product_suggestions_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/integrations/printful/product-suggestions | List Printful product suggestions
+*EcommerceIntegrationsApi* | [**sync_products_from_printful_v1**](docs/EcommerceIntegrationsApi.md#sync_products_from_printful_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/integrations/printful/sync | Sync products from Printful
 *EcommerceMiscellaneousApi* | [**get_custom_storefront_setup_instructions_v1**](docs/EcommerceMiscellaneousApi.md#get_custom_storefront_setup_instructions_v1) | **GET** /api/ecommerce/v1/miscellaneous/custom-storefront-instructions | Get custom storefront setup instructions
 *EcommerceOrdersApi* | [**cancel_an_order_v1**](docs/EcommerceOrdersApi.md#cancel_an_order_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/cancel | Cancel an order
+*EcommerceOrdersApi* | [**create_order_downloads_link_v1**](docs/EcommerceOrdersApi.md#create_order_downloads_link_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/downloads-link | Create order downloads link
+*EcommerceOrdersApi* | [**email_invoice_archive_v1**](docs/EcommerceOrdersApi.md#email_invoice_archive_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/invoices/exports | Email invoice archive
 *EcommerceOrdersApi* | [**fulfil_an_order_v1**](docs/EcommerceOrdersApi.md#fulfil_an_order_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/fulfill | Fulfil an order
+*EcommerceOrdersApi* | [**list_order_invoices_v1**](docs/EcommerceOrdersApi.md#list_order_invoices_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/invoices | List order invoices
 *EcommerceOrdersApi* | [**list_store_orders_v1**](docs/EcommerceOrdersApi.md#list_store_orders_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/orders | List store orders
+*EcommerceOrdersApi* | [**mark_an_order_as_refunded_v1**](docs/EcommerceOrdersApi.md#mark_an_order_as_refunded_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/mark-refunded | Mark an order as refunded
+*EcommerceOrdersApi* | [**resend_order_digital_products_email_v1**](docs/EcommerceOrdersApi.md#resend_order_digital_products_email_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/digital-email/resend | Resend order digital products email
 *EcommerceOrdersApi* | [**retrieve_an_order_v1**](docs/EcommerceOrdersApi.md#retrieve_an_order_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/orders/{order_id} | Retrieve an order
+*EcommerceOrdersApi* | [**update_order_tracking_v1**](docs/EcommerceOrdersApi.md#update_order_tracking_v1) | **PUT** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/tracking | Update order tracking
 *EcommercePaymentsApi* | [**create_a_payment_provider_connect_link_v1**](docs/EcommercePaymentsApi.md#create_a_payment_provider_connect_link_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/payment-providers/{provider_id}/connect-link | Create a payment provider connect link
+*EcommercePaymentsApi* | [**disable_test_payment_method_v1**](docs/EcommercePaymentsApi.md#disable_test_payment_method_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/payment-methods/test | Disable test payment method
 *EcommercePaymentsApi* | [**enable_manual_payment_method_v1**](docs/EcommercePaymentsApi.md#enable_manual_payment_method_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/payment-methods/manual | Enable manual payment method
 *EcommercePaymentsApi* | [**list_store_payment_providers_v1**](docs/EcommercePaymentsApi.md#list_store_payment_providers_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/payment-providers | List store payment providers
+*EcommercePaymentsApi* | [**remove_a_payment_method_v1**](docs/EcommercePaymentsApi.md#remove_a_payment_method_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} | Remove a payment method
+*EcommercePaymentsApi* | [**update_a_payment_method_v1**](docs/EcommercePaymentsApi.md#update_a_payment_method_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} | Update a payment method
 *EcommerceProductVariantsApi* | [**create_a_product_variant_v1**](docs/EcommerceProductVariantsApi.md#create_a_product_variant_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants | Create a product variant
 *EcommerceProductVariantsApi* | [**delete_a_product_variant_v1**](docs/EcommerceProductVariantsApi.md#delete_a_product_variant_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants/{variant_id} | Delete a product variant
 *EcommerceProductVariantsApi* | [**list_product_variants_v1**](docs/EcommerceProductVariantsApi.md#list_product_variants_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants | List product variants
 *EcommerceProductVariantsApi* | [**update_product_variants_in_batch_v1**](docs/EcommerceProductVariantsApi.md#update_product_variants_in_batch_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants/batch | Update product variants in batch
+*EcommerceProductsApi* | [**change_product_type_v1**](docs/EcommerceProductsApi.md#change_product_type_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/change-type | Change product type
 *EcommerceProductsApi* | [**create_a_product_image_upload_urlv1**](docs/EcommerceProductsApi.md#create_a_product_image_upload_urlv1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/images/upload-url | Create a product image upload URL
 *EcommerceProductsApi* | [**create_digital_product_v1**](docs/EcommerceProductsApi.md#create_digital_product_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/digital | Create digital product
 *EcommerceProductsApi* | [**create_physical_product_v1**](docs/EcommerceProductsApi.md#create_physical_product_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/physical | Create physical product
+*EcommerceProductsApi* | [**create_product_export_link_v1**](docs/EcommerceProductsApi.md#create_product_export_link_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/export-url | Create product export link
 *EcommerceProductsApi* | [**delete_a_product_v1**](docs/EcommerceProductsApi.md#delete_a_product_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/products/{product_id} | Delete a product
 *EcommerceProductsApi* | [**list_products_v1**](docs/EcommerceProductsApi.md#list_products_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/products | List products
+*EcommerceProductsApi* | [**preview_product_type_change_v1**](docs/EcommerceProductsApi.md#preview_product_type_change_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/change-type/preview | Preview product type change
+*EcommerceProductsApi* | [**sort_all_products_v1**](docs/EcommerceProductsApi.md#sort_all_products_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/orders/batch | Sort all products
 *EcommerceProductsApi* | [**update_a_product_v1**](docs/EcommerceProductsApi.md#update_a_product_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/products/{product_id} | Update a product
 *EcommerceProductsApi* | [**upload_and_attach_a_product_image_v1**](docs/EcommerceProductsApi.md#upload_and_attach_a_product_image_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/images | Upload and attach a product image
 *EcommerceSalesChannelsApi* | [**create_a_sales_channel_v1**](docs/EcommerceSalesChannelsApi.md#create_a_sales_channel_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/sales-channels | Create a sales channel
 *EcommerceSalesChannelsApi* | [**list_sales_channels_v1**](docs/EcommerceSalesChannelsApi.md#list_sales_channels_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/sales-channels | List sales channels
 *EcommerceSalesChannelsApi* | [**update_sales_channel_v1**](docs/EcommerceSalesChannelsApi.md#update_sales_channel_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/sales-channels/{sales_channel_id} | Update sales channel
+*EcommerceShippingApi* | [**create_a_shipping_rate_v1**](docs/EcommerceShippingApi.md#create_a_shipping_rate_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates | Create a shipping rate
+*EcommerceShippingApi* | [**create_a_shipping_zone_v1**](docs/EcommerceShippingApi.md#create_a_shipping_zone_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/shipping/zones | Create a shipping zone
+*EcommerceShippingApi* | [**delete_a_shipping_rate_v1**](docs/EcommerceShippingApi.md#delete_a_shipping_rate_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} | Delete a shipping rate
+*EcommerceShippingApi* | [**delete_a_shipping_zone_v1**](docs/EcommerceShippingApi.md#delete_a_shipping_zone_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} | Delete a shipping zone
+*EcommerceShippingApi* | [**list_shipping_providers_v1**](docs/EcommerceShippingApi.md#list_shipping_providers_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/shipping/providers | List shipping providers
+*EcommerceShippingApi* | [**list_shipping_zones_v1**](docs/EcommerceShippingApi.md#list_shipping_zones_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/shipping/zones | List shipping zones
 *EcommerceShippingApi* | [**set_store_shipping_v1**](docs/EcommerceShippingApi.md#set_store_shipping_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/shipping | Set store shipping
+*EcommerceShippingApi* | [**update_a_shipping_rate_v1**](docs/EcommerceShippingApi.md#update_a_shipping_rate_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} | Update a shipping rate
+*EcommerceShippingApi* | [**update_a_shipping_zone_v1**](docs/EcommerceShippingApi.md#update_a_shipping_zone_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} | Update a shipping zone
 *EcommerceStoresApi* | [**create_store_v1**](docs/EcommerceStoresApi.md#create_store_v1) | **POST** /api/ecommerce/v1/stores | Create store
 *EcommerceStoresApi* | [**delete_store_v1**](docs/EcommerceStoresApi.md#delete_store_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id} | Delete store
+*EcommerceStoresApi* | [**get_quick_link_social_profiles_v1**](docs/EcommerceStoresApi.md#get_quick_link_social_profiles_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles | Get Quick Link social profiles
 *EcommerceStoresApi* | [**get_store_metadata_v1**](docs/EcommerceStoresApi.md#get_store_metadata_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/metadata | Get store metadata
 *EcommerceStoresApi* | [**get_stores_v1**](docs/EcommerceStoresApi.md#get_stores_v1) | **GET** /api/ecommerce/v1/stores | Get stores
+*EcommerceStoresApi* | [**set_store_tax_model_v1**](docs/EcommerceStoresApi.md#set_store_tax_model_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/tax-model | Set store tax model
+*EcommerceStoresApi* | [**update_quick_link_social_profiles_v1**](docs/EcommerceStoresApi.md#update_quick_link_social_profiles_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles | Update Quick Link social profiles
+*EcommerceStoresApi* | [**update_store_settings_v1**](docs/EcommerceStoresApi.md#update_store_settings_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/details | Update store settings
+*EcommerceStoresApi* | [**update_store_v1**](docs/EcommerceStoresApi.md#update_store_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id} | Update store
+*EcommerceTaxesApi* | [**create_a_tax_region_v1**](docs/EcommerceTaxesApi.md#create_a_tax_region_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/tax-regions | Create a tax region
+*EcommerceTaxesApi* | [**delete_a_tax_region_v1**](docs/EcommerceTaxesApi.md#delete_a_tax_region_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} | Delete a tax region
+*EcommerceTaxesApi* | [**list_tax_region_countries_v1**](docs/EcommerceTaxesApi.md#list_tax_region_countries_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/tax-regions/countries | List tax region countries
+*EcommerceTaxesApi* | [**list_tax_regions_v1**](docs/EcommerceTaxesApi.md#list_tax_regions_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/tax-regions | List tax regions
+*EcommerceTaxesApi* | [**set_a_tax_region_rate_v1**](docs/EcommerceTaxesApi.md#set_a_tax_region_rate_v1) | **PUT** /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id}/tax-rate | Set a tax region rate
+*EcommerceTaxesApi* | [**update_a_tax_region_v1**](docs/EcommerceTaxesApi.md#update_a_tax_region_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} | Update a tax region
 *EcommerceWebhooksApi* | [**create_an_ecommerce_webhook_v1**](docs/EcommerceWebhooksApi.md#create_an_ecommerce_webhook_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/webhooks | Create an ecommerce webhook
 *EcommerceWebhooksApi* | [**delete_an_ecommerce_webhook_v1**](docs/EcommerceWebhooksApi.md#delete_an_ecommerce_webhook_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id} | Delete an ecommerce webhook
+*EcommerceWebhooksApi* | [**get_an_ecommerce_webhook_delivery_v1**](docs/EcommerceWebhooksApi.md#get_an_ecommerce_webhook_delivery_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries/{delivery_id} | Get an ecommerce webhook delivery
+*EcommerceWebhooksApi* | [**get_an_ecommerce_webhook_event_payload_v1**](docs/EcommerceWebhooksApi.md#get_an_ecommerce_webhook_event_payload_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks/events/{event_id}/payload | Get an ecommerce webhook event payload
 *EcommerceWebhooksApi* | [**get_an_ecommerce_webhook_v1**](docs/EcommerceWebhooksApi.md#get_an_ecommerce_webhook_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id} | Get an ecommerce webhook
+*EcommerceWebhooksApi* | [**list_ecommerce_webhook_deliveries_v1**](docs/EcommerceWebhooksApi.md#list_ecommerce_webhook_deliveries_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries | List ecommerce webhook deliveries
+*EcommerceWebhooksApi* | [**list_ecommerce_webhook_samples_v1**](docs/EcommerceWebhooksApi.md#list_ecommerce_webhook_samples_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks/samples | List ecommerce webhook samples
 *EcommerceWebhooksApi* | [**list_ecommerce_webhooks_v1**](docs/EcommerceWebhooksApi.md#list_ecommerce_webhooks_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks | List ecommerce webhooks
 *EcommerceWebhooksApi* | [**rotate_an_ecommerce_webhook_secret_v1**](docs/EcommerceWebhooksApi.md#rotate_an_ecommerce_webhook_secret_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/rotate-secret | Rotate an ecommerce webhook secret
+*EcommerceWebhooksApi* | [**send_a_test_ecommerce_webhook_event_v1**](docs/EcommerceWebhooksApi.md#send_a_test_ecommerce_webhook_event_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/test | Send a test ecommerce webhook event
 *EcommerceWebhooksApi* | [**update_an_ecommerce_webhook_v1**](docs/EcommerceWebhooksApi.md#update_an_ecommerce_webhook_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id} | Update an ecommerce webhook
+*GPUCatalogApi* | [**get_llm_model_list_v1**](docs/GPUCatalogApi.md#get_llm_model_list_v1) | **GET** /api/gpu/v1/llm-models | Get LLM model list
+*GPUCatalogApi* | [**get_llm_model_variant_list_v1**](docs/GPUCatalogApi.md#get_llm_model_variant_list_v1) | **GET** /api/gpu/v1/llm-models/{llmModelId}/variants | Get LLM model variant list
 *GPUCatalogApi* | [**get_pool_instance_types_v1**](docs/GPUCatalogApi.md#get_pool_instance_types_v1) | **GET** /api/gpu/v1/pools/{poolId}/instances | Get pool instance types
 *GPUCatalogApi* | [**get_pool_list_v1**](docs/GPUCatalogApi.md#get_pool_list_v1) | **GET** /api/gpu/v1/pools | Get pool list
 *GPUCatalogApi* | [**get_pool_os_templates_v1**](docs/GPUCatalogApi.md#get_pool_os_templates_v1) | **GET** /api/gpu/v1/pools/{poolId}/instances/{poolInstanceId}/os-templates | Get pool OS templates
@@ -247,6 +300,7 @@ Class | Method | HTTP request | Description
 *GPUExposedServicesApi* | [**delete_exposed_service_v1**](docs/GPUExposedServicesApi.md#delete_exposed_service_v1) | **DELETE** /api/gpu/v1/instances/{instanceId}/exposed-services/{exposedServiceId} | Delete exposed service
 *GPUExposedServicesApi* | [**get_exposed_services_v1**](docs/GPUExposedServicesApi.md#get_exposed_services_v1) | **GET** /api/gpu/v1/instances/{instanceId}/exposed-services | Get exposed services
 *GPUInstancesApi* | [**create_instance_v1**](docs/GPUInstancesApi.md#create_instance_v1) | **POST** /api/gpu/v1/instances | Create instance
+*GPUInstancesApi* | [**create_llm_instance_v1**](docs/GPUInstancesApi.md#create_llm_instance_v1) | **POST** /api/gpu/v1/llm-instances | Create LLM instance
 *GPUInstancesApi* | [**delete_instance_v1**](docs/GPUInstancesApi.md#delete_instance_v1) | **DELETE** /api/gpu/v1/instances/{instanceId} | Delete instance
 *GPUInstancesApi* | [**get_instance_credentials_v1**](docs/GPUInstancesApi.md#get_instance_credentials_v1) | **GET** /api/gpu/v1/instances/{instanceId}/credentials | Get instance credentials
 *GPUInstancesApi* | [**get_instance_details_v1**](docs/GPUInstancesApi.md#get_instance_details_v1) | **GET** /api/gpu/v1/instances/{instanceId} | Get instance details
@@ -265,6 +319,9 @@ Class | Method | HTTP request | Description
 *HostingBackupsApi* | [**create_account_backup_v1**](docs/HostingBackupsApi.md#create_account_backup_v1) | **POST** /api/hosting/v1/accounts/{username}/backups | Create account backup
 *HostingBackupsApi* | [**list_account_backup_requests_v1**](docs/HostingBackupsApi.md#list_account_backup_requests_v1) | **GET** /api/hosting/v1/accounts/{username}/backups/requests | List account backup requests
 *HostingBackupsApi* | [**list_account_backup_restores_v1**](docs/HostingBackupsApi.md#list_account_backup_restores_v1) | **GET** /api/hosting/v1/accounts/{username}/backups/restores | List account backup restores
+*HostingBackupsApi* | [**list_backup_snapshots_v1**](docs/HostingBackupsApi.md#list_backup_snapshots_v1) | **GET** /api/hosting/v1/accounts/{username}/backups/snapshots | List backup snapshots
+*HostingBackupsApi* | [**restore_database_from_backup_v1**](docs/HostingBackupsApi.md#restore_database_from_backup_v1) | **POST** /api/hosting/v1/accounts/{username}/backups/restores/databases | Restore database from backup
+*HostingBackupsApi* | [**restore_files_from_backup_v1**](docs/HostingBackupsApi.md#restore_files_from_backup_v1) | **POST** /api/hosting/v1/accounts/{username}/backups/restores/files | Restore files from backup
 *HostingCDNApi* | [**disable_cdnv1**](docs/HostingCDNApi.md#disable_cdnv1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/cdn/disable | Disable CDN
 *HostingCDNApi* | [**enable_cdnv1**](docs/HostingCDNApi.md#enable_cdnv1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/cdn/enable | Enable CDN
 *HostingCDNApi* | [**get_cdn_status_v1**](docs/HostingCDNApi.md#get_cdn_status_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/cdn/status | Get CDN status
@@ -313,6 +370,8 @@ Class | Method | HTTP request | Description
 *HostingGitApi* | [**update_git_auto_deployment_settings_v1**](docs/HostingGitApi.md#update_git_auto_deployment_settings_v1) | **PUT** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings | Update Git auto-deployment settings
 *HostingHeadlessApi* | [**submit_headless_build_report_v1**](docs/HostingHeadlessApi.md#submit_headless_build_report_v1) | **POST** /api/hosting/v1/headless/agent-reports | Submit headless build report
 *HostingJobsApi* | [**get_job_status_v1**](docs/HostingJobsApi.md#get_job_status_v1) | **GET** /api/hosting/v1/jobs/{job_id} | Get job status
+*HostingMalwareApi* | [**list_malware_files_v1**](docs/HostingMalwareApi.md#list_malware_files_v1) | **GET** /api/hosting/v1/accounts/{username}/malware/files | List malware files
+*HostingMalwareApi* | [**show_malware_scan_overview_v1**](docs/HostingMalwareApi.md#show_malware_scan_overview_v1) | **GET** /api/hosting/v1/accounts/{username}/malware/overview | Show malware scan overview
 *HostingNodeJSApi* | [**analyse_failed_node_js_build_v1**](docs/HostingNodeJSApi.md#analyse_failed_node_js_build_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/nodejs/builds/{uuid}/analysis | Analyse failed Node.js build
 *HostingNodeJSApi* | [**clear_node_js_runtime_logs_v1**](docs/HostingNodeJSApi.md#clear_node_js_runtime_logs_v1) | **DELETE** /api/hosting/v1/accounts/{username}/websites/{domain}/nodejs/runtime-logs | Clear Node.js runtime logs
 *HostingNodeJSApi* | [**get_node_js_build_details_v1**](docs/HostingNodeJSApi.md#get_node_js_build_details_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/nodejs/builds/{uuid} | Get Node.js build details
@@ -345,6 +404,12 @@ Class | Method | HTTP request | Description
 *HostingRedirectsApi* | [**create_website_redirect_v1**](docs/HostingRedirectsApi.md#create_website_redirect_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/redirects | Create website redirect
 *HostingRedirectsApi* | [**delete_website_redirect_v1**](docs/HostingRedirectsApi.md#delete_website_redirect_v1) | **DELETE** /api/hosting/v1/accounts/{username}/websites/{domain}/redirects | Delete website redirect
 *HostingRedirectsApi* | [**list_website_redirects_v1**](docs/HostingRedirectsApi.md#list_website_redirects_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/redirects | List website redirects
+*HostingSSHApi* | [**add_ssh_key_v1**](docs/HostingSSHApi.md#add_ssh_key_v1) | **POST** /api/hosting/v1/accounts/{username}/ssh/keys | Add SSH key
+*HostingSSHApi* | [**delete_ssh_key_v1**](docs/HostingSSHApi.md#delete_ssh_key_v1) | **DELETE** /api/hosting/v1/accounts/{username}/ssh/keys | Delete SSH key
+*HostingSSHApi* | [**disable_ssh_access_v1**](docs/HostingSSHApi.md#disable_ssh_access_v1) | **POST** /api/hosting/v1/accounts/{username}/ssh/disable | Disable SSH access
+*HostingSSHApi* | [**enable_ssh_access_v1**](docs/HostingSSHApi.md#enable_ssh_access_v1) | **POST** /api/hosting/v1/accounts/{username}/ssh/enable | Enable SSH access
+*HostingSSHApi* | [**get_ssh_access_status_v1**](docs/HostingSSHApi.md#get_ssh_access_status_v1) | **GET** /api/hosting/v1/accounts/{username}/ssh/status | Get SSH access status
+*HostingSSHApi* | [**list_ssh_keys_v1**](docs/HostingSSHApi.md#list_ssh_keys_v1) | **GET** /api/hosting/v1/accounts/{username}/ssh/keys | List SSH keys
 *HostingSSLApi* | [**get_ssl_status_v1**](docs/HostingSSLApi.md#get_ssl_status_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/ssl/status | Get SSL status
 *HostingSSLApi* | [**install_sslv1**](docs/HostingSSLApi.md#install_sslv1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/ssl/setup | Install SSL
 *HostingSSLApi* | [**toggle_https_redirect_v1**](docs/HostingSSLApi.md#toggle_https_redirect_v1) | **PATCH** /api/hosting/v1/accounts/{username}/websites/{domain}/ssl/https-redirect/toggle | Toggle HTTPS redirect
@@ -355,6 +420,7 @@ Class | Method | HTTP request | Description
 *HostingWebsitesApi* | [**deploy_static_site_archive_v1**](docs/HostingWebsitesApi.md#deploy_static_site_archive_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/deploy | Deploy static site archive
 *HostingWebsitesApi* | [**deploy_static_site_archive_v2**](docs/HostingWebsitesApi.md#deploy_static_site_archive_v2) | **POST** /api/hosting/v2/accounts/{username}/websites/{domain}/deploy | Deploy static site archive
 *HostingWebsitesApi* | [**generate_website_images_v1**](docs/HostingWebsitesApi.md#generate_website_images_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate | Generate website images
+*HostingWebsitesApi* | [**get_website_error_logs_v1**](docs/HostingWebsitesApi.md#get_website_error_logs_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs | Get website error logs
 *HostingWebsitesApi* | [**get_website_image_generation_result_v1**](docs/HostingWebsitesApi.md#get_website_image_generation_result_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id} | Get website image generation result
 *HostingWebsitesApi* | [**list_website_setups_v1**](docs/HostingWebsitesApi.md#list_website_setups_v1) | **GET** /api/hosting/v1/onboardings | List website setups
 *HostingWebsitesApi* | [**list_websites_v1**](docs/HostingWebsitesApi.md#list_websites_v1) | **GET** /api/hosting/v1/websites | List websites
@@ -373,6 +439,7 @@ Class | Method | HTTP request | Description
 *MailCatchallsApi* | [**delete_catch_all_v1**](docs/MailCatchallsApi.md#delete_catch_all_v1) | **DELETE** /api/mail/v1/catchalls/{catchallId} | Delete catch-all
 *MailCatchallsApi* | [**list_catch_alls_v1**](docs/MailCatchallsApi.md#list_catch_alls_v1) | **GET** /api/mail/v1/orders/{orderId}/catchalls | List catch-alls
 *MailCatchallsApi* | [**resend_catch_all_confirmation_v1**](docs/MailCatchallsApi.md#resend_catch_all_confirmation_v1) | **POST** /api/mail/v1/catchalls/{catchallId}/confirmation/resend | Resend catch-all confirmation
+*MailDomainsApi* | [**verify_mail_domain_ownership_v1**](docs/MailDomainsApi.md#verify_mail_domain_ownership_v1) | **POST** /api/mail/v1/domains/verify-ownership | Verify mail domain ownership
 *MailForwardersApi* | [**create_forwarder_v1**](docs/MailForwardersApi.md#create_forwarder_v1) | **POST** /api/mail/v1/mailboxes/{mailboxId}/forwarders | Create forwarder
 *MailForwardersApi* | [**delete_forwarder_v1**](docs/MailForwardersApi.md#delete_forwarder_v1) | **DELETE** /api/mail/v1/forwarders/{forwarderId} | Delete forwarder
 *MailForwardersApi* | [**list_forwarders_v1**](docs/MailForwardersApi.md#list_forwarders_v1) | **GET** /api/mail/v1/orders/{orderId}/forwarders | List forwarders
@@ -389,6 +456,7 @@ Class | Method | HTTP request | Description
 *MailMailboxesApi* | [**list_mailboxes_v1**](docs/MailMailboxesApi.md#list_mailboxes_v1) | **GET** /api/mail/v1/orders/{orderId}/mailboxes | List mailboxes
 *MailOrdersApi* | [**get_order_plan_v1**](docs/MailOrdersApi.md#get_order_plan_v1) | **GET** /api/mail/v1/orders/{orderId}/plan | Get order plan
 *MailOrdersApi* | [**list_orders_v1**](docs/MailOrdersApi.md#list_orders_v1) | **GET** /api/mail/v1/orders | List orders
+*MailOrdersApi* | [**set_up_order_domain_v1**](docs/MailOrdersApi.md#set_up_order_domain_v1) | **POST** /api/mail/v1/orders/{orderId}/setup | Set up order domain
 *MailWebhooksApi* | [**create_webhook_v1**](docs/MailWebhooksApi.md#create_webhook_v1) | **POST** /api/mail/v1/mailboxes/{mailboxId}/webhooks | Create webhook
 *MailWebhooksApi* | [**delete_webhook_v1**](docs/MailWebhooksApi.md#delete_webhook_v1) | **DELETE** /api/mail/v1/webhooks/{webhookId} | Delete webhook
 *MailWebhooksApi* | [**get_webhook_v1**](docs/MailWebhooksApi.md#get_webhook_v1) | **GET** /api/mail/v1/webhooks/{webhookId} | Get webhook
@@ -411,6 +479,8 @@ Class | Method | HTTP request | Description
 *ManagedAppsApplicationsApi* | [**start_application_v1**](docs/ManagedAppsApplicationsApi.md#start_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/start | Start application
 *ManagedAppsApplicationsApi* | [**stop_application_v1**](docs/ManagedAppsApplicationsApi.md#stop_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop | Stop application
 *ManagedAppsApplicationsApi* | [**update_application_v1**](docs/ManagedAppsApplicationsApi.md#update_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/update | Update application
+*ManagedAppsBackupsApi* | [**list_virtual_machine_backups_v1**](docs/ManagedAppsBackupsApi.md#list_virtual_machine_backups_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups | List virtual machine backups
+*ManagedAppsBackupsApi* | [**restore_virtual_machine_backup_v1**](docs/ManagedAppsBackupsApi.md#restore_virtual_machine_backup_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups/{backupId}/restore | Restore virtual machine backup
 *ManagedAppsCatalogApi* | [**get_catalog_app_v1**](docs/ManagedAppsCatalogApi.md#get_catalog_app_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId} | Get catalog app
 *ManagedAppsCatalogApi* | [**list_catalog_apps_v1**](docs/ManagedAppsCatalogApi.md#list_catalog_apps_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog | List catalog apps
 *ManagedAppsDataCentersApi* | [**list_data_centers_v1**](docs/ManagedAppsDataCentersApi.md#list_data_centers_v1) | **GET** /api/managed-apps/v1/data-centers | List data centers
@@ -435,13 +505,19 @@ Class | Method | HTTP request | Description
 *ManagedAppsVirtualMachinesApi* | [**get_virtual_machine_v1**](docs/ManagedAppsVirtualMachinesApi.md#get_virtual_machine_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine
 *ManagedAppsVirtualMachinesApi* | [**list_virtual_machines_v1**](docs/ManagedAppsVirtualMachinesApi.md#list_virtual_machines_v1) | **GET** /api/managed-apps/v1/virtual-machines | List virtual machines
 *ManagedAppsVirtualMachinesApi* | [**power_on_virtual_machine_v1**](docs/ManagedAppsVirtualMachinesApi.md#power_on_virtual_machine_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/start | Power on virtual machine
+*ManagedAppsVirtualMachinesApi* | [**recreate_virtual_machine_in_another_data_center_v1**](docs/ManagedAppsVirtualMachinesApi.md#recreate_virtual_machine_in_another_data_center_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/move | Recreate virtual machine in another data center
 *ManagedAppsVirtualMachinesApi* | [**recreate_virtual_machine_with_application_v1**](docs/ManagedAppsVirtualMachinesApi.md#recreate_virtual_machine_with_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate | Recreate virtual machine with application
 *ManagedAppsVirtualMachinesApi* | [**restart_virtual_machine_without_shutdown_v1**](docs/ManagedAppsVirtualMachinesApi.md#restart_virtual_machine_without_shutdown_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart | Restart virtual machine without shutdown
 *ManagedAppsVirtualMachinesApi* | [**set_virtual_machine_root_password_v1**](docs/ManagedAppsVirtualMachinesApi.md#set_virtual_machine_root_password_v1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password | Set virtual machine root password
 *ManagedAppsVirtualMachinesApi* | [**setup_virtual_machine_v1**](docs/ManagedAppsVirtualMachinesApi.md#setup_virtual_machine_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup | Setup virtual machine
+*ReachAutomationsApi* | [**add_automation_step_v1**](docs/ReachAutomationsApi.md#add_automation_step_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps | Add automation step
+*ReachAutomationsApi* | [**change_automation_status_v1**](docs/ReachAutomationsApi.md#change_automation_status_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/status | Change automation status
+*ReachAutomationsApi* | [**create_automation_v1**](docs/ReachAutomationsApi.md#create_automation_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/automations | Create automation
+*ReachAutomationsApi* | [**delete_automation_step_v1**](docs/ReachAutomationsApi.md#delete_automation_step_v1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid} | Delete automation step
 *ReachAutomationsApi* | [**get_automation_details_v1**](docs/ReachAutomationsApi.md#get_automation_details_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid} | Get automation details
 *ReachAutomationsApi* | [**list_automation_steps_v1**](docs/ReachAutomationsApi.md#list_automation_steps_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps | List automation steps
 *ReachAutomationsApi* | [**list_automations_v1**](docs/ReachAutomationsApi.md#list_automations_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/automations | List automations
+*ReachAutomationsApi* | [**update_automation_step_v1**](docs/ReachAutomationsApi.md#update_automation_step_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid} | Update automation step
 *ReachCampaignsApi* | [**create_a_draft_campaign_v1**](docs/ReachCampaignsApi.md#create_a_draft_campaign_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/campaigns | Create a draft campaign
 *ReachCampaignsApi* | [**get_campaign_details_v1**](docs/ReachCampaignsApi.md#get_campaign_details_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/campaigns/{campaignUuid} | Get campaign details
 *ReachCampaignsApi* | [**get_campaign_performance_v1**](docs/ReachCampaignsApi.md#get_campaign_performance_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/campaigns/{campaignUuid}/statistics | Get campaign performance
@@ -458,16 +534,16 @@ Class | Method | HTTP request | Description
 *ReachContactsApi* | [**delete_a_contact_v1**](docs/ReachContactsApi.md#delete_a_contact_v1) | **DELETE** /api/reach/v1/contacts/{uuid} | Delete a contact
 *ReachContactsApi* | [**delete_a_profile_contact_v1**](docs/ReachContactsApi.md#delete_a_profile_contact_v1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid} | Delete a profile contact
 *ReachContactsApi* | [**get_contact_details_v1**](docs/ReachContactsApi.md#get_contact_details_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid} | Get contact details
-*ReachContactsApi* | [**list_contact_groups_v1**](docs/ReachContactsApi.md#list_contact_groups_v1) | **GET** /api/reach/v1/contacts/groups | List contact groups
-*ReachContactsApi* | [**list_contacts_v1**](docs/ReachContactsApi.md#list_contacts_v1) | **GET** /api/reach/v1/contacts | List contacts
 *ReachContactsApi* | [**list_profile_contacts_v1**](docs/ReachContactsApi.md#list_profile_contacts_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/contacts | List profile contacts
 *ReachContactsApi* | [**update_a_contact_v1**](docs/ReachContactsApi.md#update_a_contact_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid} | Update a contact
 *ReachFormsApi* | [**add_form_submitter_tags_v1**](docs/ReachFormsApi.md#add_form_submitter_tags_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/tags | Add form submitter tags
 *ReachFormsApi* | [**create_form_v1**](docs/ReachFormsApi.md#create_form_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms | Create form
 *ReachFormsApi* | [**delete_form_v1**](docs/ReachFormsApi.md#delete_form_v1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} | Delete form
+*ReachFormsApi* | [**discard_form_changes_v1**](docs/ReachFormsApi.md#discard_form_changes_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/discard | Discard form changes
 *ReachFormsApi* | [**duplicate_form_v1**](docs/ReachFormsApi.md#duplicate_form_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/duplicate | Duplicate form
 *ReachFormsApi* | [**get_form_details_v1**](docs/ReachFormsApi.md#get_form_details_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} | Get form details
 *ReachFormsApi* | [**list_forms_v1**](docs/ReachFormsApi.md#list_forms_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/forms | List forms
+*ReachFormsApi* | [**publish_form_v1**](docs/ReachFormsApi.md#publish_form_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/publish | Publish form
 *ReachFormsApi* | [**remove_form_submitter_tag_v1**](docs/ReachFormsApi.md#remove_form_submitter_tag_v1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/tags | Remove form submitter tag
 *ReachFormsApi* | [**update_form_template_v1**](docs/ReachFormsApi.md#update_form_template_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/template | Update form template
 *ReachFormsApi* | [**update_form_v1**](docs/ReachFormsApi.md#update_form_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} | Update form
@@ -485,21 +561,21 @@ Class | Method | HTTP request | Description
 *ReachProfilesApi* | [**get_profile_domain_dns_status_v1**](docs/ReachProfilesApi.md#get_profile_domain_dns_status_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains/dns-status | Get profile domain DNS status
 *ReachProfilesApi* | [**get_profile_settings_v1**](docs/ReachProfilesApi.md#get_profile_settings_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/settings | Get profile settings
 *ReachProfilesApi* | [**get_remaining_plan_limits_v1**](docs/ReachProfilesApi.md#get_remaining_plan_limits_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/limits | Get remaining plan limits
+*ReachProfilesApi* | [**get_sending_domain_spf_status_v1**](docs/ReachProfilesApi.md#get_sending_domain_spf_status_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains/spf | Get sending domain SPF status
+*ReachProfilesApi* | [**get_sending_domain_verifications_v1**](docs/ReachProfilesApi.md#get_sending_domain_verifications_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains/verifications | Get sending domain verifications
 *ReachProfilesApi* | [**list_plan_feature_access_v1**](docs/ReachProfilesApi.md#list_plan_feature_access_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/features | List plan feature access
 *ReachProfilesApi* | [**list_profiles_v1**](docs/ReachProfilesApi.md#list_profiles_v1) | **GET** /api/reach/v1/profiles | List Profiles
 *ReachProfilesApi* | [**rename_profile_v1**](docs/ReachProfilesApi.md#rename_profile_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid} | Rename profile
 *ReachProfilesApi* | [**update_profile_settings_v1**](docs/ReachProfilesApi.md#update_profile_settings_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/settings | Update profile settings
+*ReachProfilesApi* | [**update_sending_domain_v1**](docs/ReachProfilesApi.md#update_sending_domain_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/domains | Update sending domain
 *ReachSegmentsApi* | [**count_profile_segment_contacts_v1**](docs/ReachSegmentsApi.md#count_profile_segment_contacts_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}/count | Count profile segment contacts
-*ReachSegmentsApi* | [**create_a_new_contact_segment_v1**](docs/ReachSegmentsApi.md#create_a_new_contact_segment_v1) | **POST** /api/reach/v1/segmentation/segments | Create a new contact segment
 *ReachSegmentsApi* | [**create_a_profile_segment_v1**](docs/ReachSegmentsApi.md#create_a_profile_segment_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/segmentation/segments | Create a profile segment
 *ReachSegmentsApi* | [**delete_a_profile_segment_v1**](docs/ReachSegmentsApi.md#delete_a_profile_segment_v1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid} | Delete a profile segment
 *ReachSegmentsApi* | [**get_profile_segment_details_v1**](docs/ReachSegmentsApi.md#get_profile_segment_details_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid} | Get profile segment details
-*ReachSegmentsApi* | [**get_segment_details_v1**](docs/ReachSegmentsApi.md#get_segment_details_v1) | **GET** /api/reach/v1/segmentation/segments/{segmentUuid} | Get segment details
 *ReachSegmentsApi* | [**list_profile_segment_contacts_v1**](docs/ReachSegmentsApi.md#list_profile_segment_contacts_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}/contacts | List profile segment contacts
 *ReachSegmentsApi* | [**list_profile_segments_v1**](docs/ReachSegmentsApi.md#list_profile_segments_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments | List profile segments
 *ReachSegmentsApi* | [**list_segment_contacts_v1**](docs/ReachSegmentsApi.md#list_segment_contacts_v1) | **GET** /api/reach/v1/segmentation/segments/{segmentUuid}/contacts | List segment contacts
 *ReachSegmentsApi* | [**list_segment_filter_attributes_v1**](docs/ReachSegmentsApi.md#list_segment_filter_attributes_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/filters/attributes | List segment filter attributes
-*ReachSegmentsApi* | [**list_segments_v1**](docs/ReachSegmentsApi.md#list_segments_v1) | **GET** /api/reach/v1/segmentation/segments | List segments
 *ReachSegmentsApi* | [**preview_contacts_matching_conditions_v1**](docs/ReachSegmentsApi.md#preview_contacts_matching_conditions_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/segmentation/filters/contacts | Preview contacts matching conditions
 *ReachSegmentsApi* | [**update_a_profile_segment_v1**](docs/ReachSegmentsApi.md#update_a_profile_segment_v1) | **PUT** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid} | Update a profile segment
 *ReachTagsApi* | [**assign_a_contact_to_a_tag_v1**](docs/ReachTagsApi.md#assign_a_contact_to_a_tag_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/tags/{tagUuid}/contacts/{contactUuid} | Assign a contact to a tag
@@ -515,6 +591,8 @@ Class | Method | HTTP request | Description
 *ReachTemplatesApi* | [**list_email_templates_v1**](docs/ReachTemplatesApi.md#list_email_templates_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/templates | List email templates
 *VPSActionsApi* | [**get_action_details_v1**](docs/VPSActionsApi.md#get_action_details_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/actions/{actionId} | Get action details
 *VPSActionsApi* | [**get_actions_v1**](docs/VPSActionsApi.md#get_actions_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/actions | Get actions
+*VPSActionsApi* | [**get_ongoing_action_v1**](docs/VPSActionsApi.md#get_ongoing_action_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/ongoing-action | Get ongoing action
+*VPSBackupsApi* | [**delete_backup_v1**](docs/VPSBackupsApi.md#delete_backup_v1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/backups/{backupId} | Delete backup
 *VPSBackupsApi* | [**get_backups_v1**](docs/VPSBackupsApi.md#get_backups_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/backups | Get backups
 *VPSBackupsApi* | [**restore_backup_v1**](docs/VPSBackupsApi.md#restore_backup_v1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/backups/{backupId}/restore | Restore backup
 *VPSDataCentersApi* | [**get_data_center_list_v1**](docs/VPSDataCentersApi.md#get_data_center_list_v1) | **GET** /api/vps/v1/data-centers | Get data center list
@@ -564,12 +642,13 @@ Class | Method | HTTP request | Description
 *VPSSnapshotsApi* | [**delete_snapshot_v1**](docs/VPSSnapshotsApi.md#delete_snapshot_v1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/snapshot | Delete snapshot
 *VPSSnapshotsApi* | [**get_snapshot_v1**](docs/VPSSnapshotsApi.md#get_snapshot_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/snapshot | Get snapshot
 *VPSSnapshotsApi* | [**restore_snapshot_v1**](docs/VPSSnapshotsApi.md#restore_snapshot_v1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/snapshot/restore | Restore snapshot
-*VPSVirtualMachineApi* | [**get_metrics_v1**](docs/VPSVirtualMachineApi.md#get_metrics_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/metrics | Get metrics
+*VPSVirtualMachineApi* | [**get_cpu_usage_process_snapshots_v1**](docs/VPSVirtualMachineApi.md#get_cpu_usage_process_snapshots_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-usage-processes | Get CPU usage process snapshots
 *VPSVirtualMachineApi* | [**get_metrics_v2**](docs/VPSVirtualMachineApi.md#get_metrics_v2) | **GET** /api/vps/v2/virtual-machines/{virtualMachineId}/metrics | Get metrics
 *VPSVirtualMachineApi* | [**get_virtual_machine_details_v1**](docs/VPSVirtualMachineApi.md#get_virtual_machine_details_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId} | Get virtual machine details
 *VPSVirtualMachineApi* | [**get_virtual_machines_v1**](docs/VPSVirtualMachineApi.md#get_virtual_machines_v1) | **GET** /api/vps/v1/virtual-machines | Get virtual machines
 *VPSVirtualMachineApi* | [**purchase_new_virtual_machine_v1**](docs/VPSVirtualMachineApi.md#purchase_new_virtual_machine_v1) | **POST** /api/vps/v1/virtual-machines | Purchase new virtual machine
 *VPSVirtualMachineApi* | [**recreate_virtual_machine_v1**](docs/VPSVirtualMachineApi.md#recreate_virtual_machine_v1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/recreate | Recreate virtual machine
+*VPSVirtualMachineApi* | [**remove_cpu_limit_v1**](docs/VPSVirtualMachineApi.md#remove_cpu_limit_v1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-limit | Remove CPU limit
 *VPSVirtualMachineApi* | [**reset_hostname_v1**](docs/VPSVirtualMachineApi.md#reset_hostname_v1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/hostname | Reset hostname
 *VPSVirtualMachineApi* | [**restart_virtual_machine_v1**](docs/VPSVirtualMachineApi.md#restart_virtual_machine_v1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/restart | Restart virtual machine
 *VPSVirtualMachineApi* | [**set_hostname_v1**](docs/VPSVirtualMachineApi.md#set_hostname_v1) | **PUT** /api/vps/v1/virtual-machines/{virtualMachineId}/hostname | Set hostname
@@ -592,7 +671,9 @@ Class | Method | HTTP request | Description
 *WordPressInstallationsApi* | [**install_word_press_v1**](docs/WordPressInstallationsApi.md#install_word_press_v1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/installations | Install WordPress
 *WordPressInstallationsApi* | [**list_available_word_press_core_updates_v1**](docs/WordPressInstallationsApi.md#list_available_word_press_core_updates_v1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/updates | List available WordPress core updates
 *WordPressInstallationsApi* | [**list_word_press_installations_v1**](docs/WordPressInstallationsApi.md#list_word_press_installations_v1) | **GET** /api/hosting/v1/wordpress/installations | List WordPress installations
+*WordPressInstallationsApi* | [**reset_word_press_site_urlv1**](docs/WordPressInstallationsApi.md#reset_word_press_site_urlv1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset | Reset WordPress site URL
 *WordPressInstallationsApi* | [**show_word_press_core_version_v1**](docs/WordPressInstallationsApi.md#show_word_press_core_version_v1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/version | Show WordPress core version
+*WordPressInstallationsApi* | [**show_word_press_site_urlv1**](docs/WordPressInstallationsApi.md#show_word_press_site_urlv1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url | Show WordPress site URL
 *WordPressInstallationsApi* | [**update_word_press_core_v1**](docs/WordPressInstallationsApi.md#update_word_press_core_v1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/update | Update WordPress core
 *WordPressLiteSpeedCacheApi* | [**purge_lite_speed_cache_v1**](docs/WordPressLiteSpeedCacheApi.md#purge_lite_speed_cache_v1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/litespeed-cache/purge | Purge LiteSpeed Cache
 *WordPressLiteSpeedCacheApi* | [**show_lite_speed_cache_status_v1**](docs/WordPressLiteSpeedCacheApi.md#show_lite_speed_cache_status_v1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/litespeed-cache/status | Show LiteSpeed Cache status
@@ -650,6 +731,7 @@ Class | Method | HTTP request | Description
  - [AgencyHostingListOrdersV1200Response](docs/AgencyHostingListOrdersV1200Response.md)
  - [AgencyHostingListWebsiteCronJobsV1200Response](docs/AgencyHostingListWebsiteCronJobsV1200Response.md)
  - [AgencyHostingListWebsiteDatabasesV1200Response](docs/AgencyHostingListWebsiteDatabasesV1200Response.md)
+ - [AgencyHostingListWebsiteSSHKeysV1200Response](docs/AgencyHostingListWebsiteSSHKeysV1200Response.md)
  - [AgencyHostingV1DatacentersCoordinatesResource](docs/AgencyHostingV1DatacentersCoordinatesResource.md)
  - [AgencyHostingV1DatacentersDatacenterResource](docs/AgencyHostingV1DatacentersDatacenterResource.md)
  - [AgencyHostingV1DomainsChangeDomainRequest](docs/AgencyHostingV1DomainsChangeDomainRequest.md)
@@ -693,6 +775,10 @@ Class | Method | HTTP request | Description
  - [AgencyHostingV1WebsitesDatabasesUsersCreateDatabaseUserRequest](docs/AgencyHostingV1WebsitesDatabasesUsersCreateDatabaseUserRequest.md)
  - [AgencyHostingV1WebsitesH5gWebsiteDetailsResource](docs/AgencyHostingV1WebsitesH5gWebsiteDetailsResource.md)
  - [AgencyHostingV1WebsitesPlanResource](docs/AgencyHostingV1WebsitesPlanResource.md)
+ - [AgencyHostingV1WebsitesRemoteAccessAddSshKeyRequest](docs/AgencyHostingV1WebsitesRemoteAccessAddSshKeyRequest.md)
+ - [AgencyHostingV1WebsitesRemoteAccessEnableSshPasswordRequest](docs/AgencyHostingV1WebsitesRemoteAccessEnableSshPasswordRequest.md)
+ - [AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequest](docs/AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequest.md)
+ - [AgencyHostingV1WebsitesRemoteAccessSshKeyResource](docs/AgencyHostingV1WebsitesRemoteAccessSshKeyResource.md)
  - [AgencyHostingV1WebsitesSslCertResource](docs/AgencyHostingV1WebsitesSslCertResource.md)
  - [AgencyHostingV1WebsitesU4sWebsiteDetailsResource](docs/AgencyHostingV1WebsitesU4sWebsiteDetailsResource.md)
  - [AgencyHostingV1WebsitesWebsiteDomainDetailsResource](docs/AgencyHostingV1WebsitesWebsiteDomainDetailsResource.md)
@@ -729,6 +815,7 @@ Class | Method | HTTP request | Description
  - [BillingV1OrderPaymentProcessingResource](docs/BillingV1OrderPaymentProcessingResource.md)
  - [BillingV1OrderPurchaseRequest](docs/BillingV1OrderPurchaseRequest.md)
  - [BillingV1OrderPurchaseRequestItemsInner](docs/BillingV1OrderPurchaseRequestItemsInner.md)
+ - [BillingV1OrderPurchaseRequestItemsInnerMetadata](docs/BillingV1OrderPurchaseRequestItemsInnerMetadata.md)
  - [BillingV1OrderVirtualMachineOrderResource](docs/BillingV1OrderVirtualMachineOrderResource.md)
  - [BillingV1PaymentMethodPaymentMethodResource](docs/BillingV1PaymentMethodPaymentMethodResource.md)
  - [BillingV1PromotionPromotionItemResource](docs/BillingV1PromotionPromotionItemResource.md)
@@ -736,7 +823,11 @@ Class | Method | HTTP request | Description
  - [BillingV1SubscriptionCancelRequest](docs/BillingV1SubscriptionCancelRequest.md)
  - [BillingV1SubscriptionRenewalRenewRequest](docs/BillingV1SubscriptionRenewalRenewRequest.md)
  - [BillingV1SubscriptionSubscriptionResource](docs/BillingV1SubscriptionSubscriptionResource.md)
+ - [BillingV1SubscriptionSubscriptionUpgradePriceResource](docs/BillingV1SubscriptionSubscriptionUpgradePriceResource.md)
  - [BillingV1SubscriptionTrialSubscriptionResource](docs/BillingV1SubscriptionTrialSubscriptionResource.md)
+ - [BillingV1SubscriptionUpgradeEstimateRequest](docs/BillingV1SubscriptionUpgradeEstimateRequest.md)
+ - [BillingV1SubscriptionUpgradeUpgradeEstimateResource](docs/BillingV1SubscriptionUpgradeUpgradeEstimateResource.md)
+ - [BillingV1SubscriptionUpgradeUpgradeRequest](docs/BillingV1SubscriptionUpgradeUpgradeRequest.md)
  - [CommonSchemaPaginationMetaSchema](docs/CommonSchemaPaginationMetaSchema.md)
  - [CommonSuccessEmptyResource](docs/CommonSuccessEmptyResource.md)
  - [DNSV1PropagationAuthoritativeAnswerResource](docs/DNSV1PropagationAuthoritativeAnswerResource.md)
@@ -749,6 +840,8 @@ Class | Method | HTTP request | Description
  - [DNSV1ZoneDestroyRequestFiltersInner](docs/DNSV1ZoneDestroyRequestFiltersInner.md)
  - [DNSV1ZoneNameRecordResource](docs/DNSV1ZoneNameRecordResource.md)
  - [DNSV1ZoneRecordResource](docs/DNSV1ZoneRecordResource.md)
+ - [DNSV1ZoneRecordStoreRequest](docs/DNSV1ZoneRecordStoreRequest.md)
+ - [DNSV1ZoneRecordUpdateRequest](docs/DNSV1ZoneRecordUpdateRequest.md)
  - [DNSV1ZoneResetRequest](docs/DNSV1ZoneResetRequest.md)
  - [DNSV1ZoneUpdateRequest](docs/DNSV1ZoneUpdateRequest.md)
  - [DNSV1ZoneUpdateRequestZoneInner](docs/DNSV1ZoneUpdateRequestZoneInner.md)
@@ -802,16 +895,21 @@ Class | Method | HTTP request | Description
  - [DomainsV1WHOISStoreRequest](docs/DomainsV1WHOISStoreRequest.md)
  - [EcommerceGetStoresV1200Response](docs/EcommerceGetStoresV1200Response.md)
  - [EcommerceListDiscountsV1200Response](docs/EcommerceListDiscountsV1200Response.md)
+ - [EcommerceListEcommerceWebhookDeliveriesV1200Response](docs/EcommerceListEcommerceWebhookDeliveriesV1200Response.md)
  - [EcommerceListProductVariantsV1200Response](docs/EcommerceListProductVariantsV1200Response.md)
  - [EcommerceListProductsV1200Response](docs/EcommerceListProductsV1200Response.md)
+ - [EcommerceListShippingZonesV1200Response](docs/EcommerceListShippingZonesV1200Response.md)
  - [EcommerceListStoreOrdersV1200Response](docs/EcommerceListStoreOrdersV1200Response.md)
  - [EcommerceV1DiscountCreateDiscountRequest](docs/EcommerceV1DiscountCreateDiscountRequest.md)
  - [EcommerceV1DiscountDiscountResource](docs/EcommerceV1DiscountDiscountResource.md)
  - [EcommerceV1DiscountDiscountResponseResource](docs/EcommerceV1DiscountDiscountResponseResource.md)
+ - [EcommerceV1InvoiceExportRequest](docs/EcommerceV1InvoiceExportRequest.md)
+ - [EcommerceV1InvoiceInvoiceExportResource](docs/EcommerceV1InvoiceInvoiceExportResource.md)
  - [EcommerceV1MiscellaneousCustomStorefrontInstructionsResource](docs/EcommerceV1MiscellaneousCustomStorefrontInstructionsResource.md)
  - [EcommerceV1OrderCancelRequest](docs/EcommerceV1OrderCancelRequest.md)
  - [EcommerceV1OrderFulfillRequest](docs/EcommerceV1OrderFulfillRequest.md)
  - [EcommerceV1OrderFulfillRequestItemsInner](docs/EcommerceV1OrderFulfillRequestItemsInner.md)
+ - [EcommerceV1OrderMarkRefundedRequest](docs/EcommerceV1OrderMarkRefundedRequest.md)
  - [EcommerceV1OrderOrderDetailResource](docs/EcommerceV1OrderOrderDetailResource.md)
  - [EcommerceV1OrderOrderDetailResourceBillingAddress](docs/EcommerceV1OrderOrderDetailResourceBillingAddress.md)
  - [EcommerceV1OrderOrderDetailResourceFulfillmentsInner](docs/EcommerceV1OrderOrderDetailResourceFulfillmentsInner.md)
@@ -819,19 +917,44 @@ Class | Method | HTTP request | Description
  - [EcommerceV1OrderOrderDetailResourceItemsInner](docs/EcommerceV1OrderOrderDetailResourceItemsInner.md)
  - [EcommerceV1OrderOrderDetailResourceShippingAddress](docs/EcommerceV1OrderOrderDetailResourceShippingAddress.md)
  - [EcommerceV1OrderOrderDetailResponseResource](docs/EcommerceV1OrderOrderDetailResponseResource.md)
+ - [EcommerceV1OrderOrderDigitalEmailResource](docs/EcommerceV1OrderOrderDigitalEmailResource.md)
+ - [EcommerceV1OrderOrderDigitalEmailResponseResource](docs/EcommerceV1OrderOrderDigitalEmailResponseResource.md)
+ - [EcommerceV1OrderOrderDownloadsLinkResource](docs/EcommerceV1OrderOrderDownloadsLinkResource.md)
+ - [EcommerceV1OrderOrderDownloadsLinkResponseResource](docs/EcommerceV1OrderOrderDownloadsLinkResponseResource.md)
+ - [EcommerceV1OrderOrderInvoiceListResource](docs/EcommerceV1OrderOrderInvoiceListResource.md)
+ - [EcommerceV1OrderOrderInvoiceResource](docs/EcommerceV1OrderOrderInvoiceResource.md)
  - [EcommerceV1OrderOrderMetadataResource](docs/EcommerceV1OrderOrderMetadataResource.md)
  - [EcommerceV1OrderOrderResource](docs/EcommerceV1OrderOrderResource.md)
  - [EcommerceV1OrderOrderResponseResource](docs/EcommerceV1OrderOrderResponseResource.md)
  - [EcommerceV1OrderOrderShippingMethodResource](docs/EcommerceV1OrderOrderShippingMethodResource.md)
+ - [EcommerceV1OrderUpdateTrackingRequest](docs/EcommerceV1OrderUpdateTrackingRequest.md)
+ - [EcommerceV1OrderUpdateTrackingRequestTrackingInner](docs/EcommerceV1OrderUpdateTrackingRequestTrackingInner.md)
  - [EcommerceV1PaymentEnableManualPaymentRequest](docs/EcommerceV1PaymentEnableManualPaymentRequest.md)
  - [EcommerceV1PaymentManualPaymentResource](docs/EcommerceV1PaymentManualPaymentResource.md)
  - [EcommerceV1PaymentManualPaymentResourcePaymentMethod](docs/EcommerceV1PaymentManualPaymentResourcePaymentMethod.md)
  - [EcommerceV1PaymentProviderPaymentProviderConnectLinkResource](docs/EcommerceV1PaymentProviderPaymentProviderConnectLinkResource.md)
  - [EcommerceV1PaymentProviderPaymentProviderConnectLinkResourceData](docs/EcommerceV1PaymentProviderPaymentProviderConnectLinkResourceData.md)
+ - [EcommerceV1PaymentProviderPaymentProviderDeletedResource](docs/EcommerceV1PaymentProviderPaymentProviderDeletedResource.md)
+ - [EcommerceV1PaymentProviderPaymentProviderDeletedResourceData](docs/EcommerceV1PaymentProviderPaymentProviderDeletedResourceData.md)
  - [EcommerceV1PaymentProviderPaymentProviderListResource](docs/EcommerceV1PaymentProviderPaymentProviderListResource.md)
  - [EcommerceV1PaymentProviderPaymentProviderListResourceData](docs/EcommerceV1PaymentProviderPaymentProviderListResourceData.md)
  - [EcommerceV1PaymentProviderPaymentProviderListResourceDataAvailableInner](docs/EcommerceV1PaymentProviderPaymentProviderListResourceDataAvailableInner.md)
  - [EcommerceV1PaymentProviderPaymentProviderListResourceDataConnectedInner](docs/EcommerceV1PaymentProviderPaymentProviderListResourceDataConnectedInner.md)
+ - [EcommerceV1PaymentProviderPaymentProviderUpdateResource](docs/EcommerceV1PaymentProviderPaymentProviderUpdateResource.md)
+ - [EcommerceV1PaymentProviderPaymentProviderUpdateResourceData](docs/EcommerceV1PaymentProviderPaymentProviderUpdateResourceData.md)
+ - [EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePay](docs/EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePay.md)
+ - [EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProvider](docs/EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProvider.md)
+ - [EcommerceV1PaymentProviderUpdateRequest](docs/EcommerceV1PaymentProviderUpdateRequest.md)
+ - [EcommerceV1PaymentTestPaymentResource](docs/EcommerceV1PaymentTestPaymentResource.md)
+ - [EcommerceV1PaymentTestPaymentResourcePaymentMethod](docs/EcommerceV1PaymentTestPaymentResourcePaymentMethod.md)
+ - [EcommerceV1PrintfulPrintfulConnectionResource](docs/EcommerceV1PrintfulPrintfulConnectionResource.md)
+ - [EcommerceV1PrintfulPrintfulConnectionResourceConnectionsInner](docs/EcommerceV1PrintfulPrintfulConnectionResourceConnectionsInner.md)
+ - [EcommerceV1PrintfulPrintfulDisconnectResource](docs/EcommerceV1PrintfulPrintfulDisconnectResource.md)
+ - [EcommerceV1PrintfulPrintfulProductSuggestionListResource](docs/EcommerceV1PrintfulPrintfulProductSuggestionListResource.md)
+ - [EcommerceV1PrintfulPrintfulProductSuggestionListResourceProductsInner](docs/EcommerceV1PrintfulPrintfulProductSuggestionListResourceProductsInner.md)
+ - [EcommerceV1PrintfulPrintfulProductSuggestionListResourceProductsInnerColorsInner](docs/EcommerceV1PrintfulPrintfulProductSuggestionListResourceProductsInnerColorsInner.md)
+ - [EcommerceV1PrintfulPrintfulSyncResource](docs/EcommerceV1PrintfulPrintfulSyncResource.md)
+ - [EcommerceV1ProductChangeProductTypeRequest](docs/EcommerceV1ProductChangeProductTypeRequest.md)
  - [EcommerceV1ProductCreateDigitalProductRequest](docs/EcommerceV1ProductCreateDigitalProductRequest.md)
  - [EcommerceV1ProductCreatePhysicalProductRequest](docs/EcommerceV1ProductCreatePhysicalProductRequest.md)
  - [EcommerceV1ProductCreatePhysicalProductRequestSeoSettings](docs/EcommerceV1ProductCreatePhysicalProductRequestSeoSettings.md)
@@ -839,6 +962,7 @@ Class | Method | HTTP request | Description
  - [EcommerceV1ProductProductCreationResourceProduct](docs/EcommerceV1ProductProductCreationResourceProduct.md)
  - [EcommerceV1ProductProductDeletedResource](docs/EcommerceV1ProductProductDeletedResource.md)
  - [EcommerceV1ProductProductDeletedResourceData](docs/EcommerceV1ProductProductDeletedResourceData.md)
+ - [EcommerceV1ProductProductExportUrlResource](docs/EcommerceV1ProductProductExportUrlResource.md)
  - [EcommerceV1ProductProductImageUploadResource](docs/EcommerceV1ProductProductImageUploadResource.md)
  - [EcommerceV1ProductProductImageUploadUrlResource](docs/EcommerceV1ProductProductImageUploadUrlResource.md)
  - [EcommerceV1ProductProductResource](docs/EcommerceV1ProductProductResource.md)
@@ -848,6 +972,14 @@ Class | Method | HTTP request | Description
  - [EcommerceV1ProductProductResourceVariantsInnerOptionsInner](docs/EcommerceV1ProductProductResourceVariantsInnerOptionsInner.md)
  - [EcommerceV1ProductProductResourceVariantsInnerPricesInner](docs/EcommerceV1ProductProductResourceVariantsInnerPricesInner.md)
  - [EcommerceV1ProductProductResponseResource](docs/EcommerceV1ProductProductResponseResource.md)
+ - [EcommerceV1ProductProductTypeChangePreviewResource](docs/EcommerceV1ProductProductTypeChangePreviewResource.md)
+ - [EcommerceV1ProductProductTypeChangePreviewResourceProductsInner](docs/EcommerceV1ProductProductTypeChangePreviewResourceProductsInner.md)
+ - [EcommerceV1ProductProductTypeChangePreviewResourceProductsInnerRemovedSalesChannelsInner](docs/EcommerceV1ProductProductTypeChangePreviewResourceProductsInnerRemovedSalesChannelsInner.md)
+ - [EcommerceV1ProductProductTypeChangeResource](docs/EcommerceV1ProductProductTypeChangeResource.md)
+ - [EcommerceV1ProductProductTypeChangeResourceProductsInner](docs/EcommerceV1ProductProductTypeChangeResourceProductsInner.md)
+ - [EcommerceV1ProductProductsSortResource](docs/EcommerceV1ProductProductsSortResource.md)
+ - [EcommerceV1ProductSortProductsRequest](docs/EcommerceV1ProductSortProductsRequest.md)
+ - [EcommerceV1ProductSortProductsRequestMovesInner](docs/EcommerceV1ProductSortProductsRequestMovesInner.md)
  - [EcommerceV1ProductUpdateRequest](docs/EcommerceV1ProductUpdateRequest.md)
  - [EcommerceV1ProductUpdateRequestCollectionChanges](docs/EcommerceV1ProductUpdateRequestCollectionChanges.md)
  - [EcommerceV1ProductUpdateRequestCollectionChangesAddInner](docs/EcommerceV1ProductUpdateRequestCollectionChangesAddInner.md)
@@ -860,19 +992,55 @@ Class | Method | HTTP request | Description
  - [EcommerceV1SalesChannelSalesChannelUpdateResource](docs/EcommerceV1SalesChannelSalesChannelUpdateResource.md)
  - [EcommerceV1SalesChannelStoreRequest](docs/EcommerceV1SalesChannelStoreRequest.md)
  - [EcommerceV1SalesChannelUpdateRequest](docs/EcommerceV1SalesChannelUpdateRequest.md)
+ - [EcommerceV1ShippingProviderProviderListResource](docs/EcommerceV1ShippingProviderProviderListResource.md)
+ - [EcommerceV1ShippingProviderProviderResource](docs/EcommerceV1ShippingProviderProviderResource.md)
+ - [EcommerceV1ShippingRateRateCreationResource](docs/EcommerceV1ShippingRateRateCreationResource.md)
+ - [EcommerceV1ShippingRateRateResource](docs/EcommerceV1ShippingRateRateResource.md)
+ - [EcommerceV1ShippingRateRateResponseResource](docs/EcommerceV1ShippingRateRateResponseResource.md)
+ - [EcommerceV1ShippingRateStoreRequest](docs/EcommerceV1ShippingRateStoreRequest.md)
+ - [EcommerceV1ShippingRateUpdateRequest](docs/EcommerceV1ShippingRateUpdateRequest.md)
  - [EcommerceV1ShippingSetShippingRequest](docs/EcommerceV1ShippingSetShippingRequest.md)
  - [EcommerceV1ShippingShippingResource](docs/EcommerceV1ShippingShippingResource.md)
  - [EcommerceV1ShippingShippingResourceShippingOption](docs/EcommerceV1ShippingShippingResourceShippingOption.md)
+ - [EcommerceV1ShippingZoneStoreRequest](docs/EcommerceV1ShippingZoneStoreRequest.md)
+ - [EcommerceV1ShippingZoneUpdateRequest](docs/EcommerceV1ShippingZoneUpdateRequest.md)
+ - [EcommerceV1ShippingZoneZoneCountry](docs/EcommerceV1ShippingZoneZoneCountry.md)
+ - [EcommerceV1ShippingZoneZoneCreationResource](docs/EcommerceV1ShippingZoneZoneCreationResource.md)
+ - [EcommerceV1ShippingZoneZoneResource](docs/EcommerceV1ShippingZoneZoneResource.md)
+ - [EcommerceV1ShippingZoneZoneResourceCountriesInner](docs/EcommerceV1ShippingZoneZoneResourceCountriesInner.md)
+ - [EcommerceV1ShippingZoneZoneResponseResource](docs/EcommerceV1ShippingZoneZoneResponseResource.md)
+ - [EcommerceV1StoreDetailsUpdateRequest](docs/EcommerceV1StoreDetailsUpdateRequest.md)
+ - [EcommerceV1StoreDetailsUpdateRequestCompanyAddress](docs/EcommerceV1StoreDetailsUpdateRequestCompanyAddress.md)
+ - [EcommerceV1StoreSocialProfileUpdateRequest](docs/EcommerceV1StoreSocialProfileUpdateRequest.md)
+ - [EcommerceV1StoreSocialProfilesResource](docs/EcommerceV1StoreSocialProfilesResource.md)
+ - [EcommerceV1StoreSocialProfilesResourceSocialProfiles](docs/EcommerceV1StoreSocialProfilesResourceSocialProfiles.md)
  - [EcommerceV1StoreStoreCreationResource](docs/EcommerceV1StoreStoreCreationResource.md)
  - [EcommerceV1StoreStoreCreationResourceSalesChannel](docs/EcommerceV1StoreStoreCreationResourceSalesChannel.md)
  - [EcommerceV1StoreStoreCreationResourceStore](docs/EcommerceV1StoreStoreCreationResourceStore.md)
  - [EcommerceV1StoreStoreDeleteResource](docs/EcommerceV1StoreStoreDeleteResource.md)
+ - [EcommerceV1StoreStoreDetailsResource](docs/EcommerceV1StoreStoreDetailsResource.md)
+ - [EcommerceV1StoreStoreDetailsResourceStore](docs/EcommerceV1StoreStoreDetailsResourceStore.md)
+ - [EcommerceV1StoreStoreDetailsResourceStoreCompanyAddress](docs/EcommerceV1StoreStoreDetailsResourceStoreCompanyAddress.md)
  - [EcommerceV1StoreStoreMetadataResource](docs/EcommerceV1StoreStoreMetadataResource.md)
  - [EcommerceV1StoreStoreMetadataResourceMetadata](docs/EcommerceV1StoreStoreMetadataResourceMetadata.md)
  - [EcommerceV1StoreStoreMetadataResourceMetadataDefaultCurrency](docs/EcommerceV1StoreStoreMetadataResourceMetadataDefaultCurrency.md)
  - [EcommerceV1StoreStoreRequest](docs/EcommerceV1StoreStoreRequest.md)
  - [EcommerceV1StoreStoreRequestSalesChannel](docs/EcommerceV1StoreStoreRequestSalesChannel.md)
  - [EcommerceV1StoreStoreResource](docs/EcommerceV1StoreStoreResource.md)
+ - [EcommerceV1StoreStoreUpdateResource](docs/EcommerceV1StoreStoreUpdateResource.md)
+ - [EcommerceV1StoreTaxModelUpdateRequest](docs/EcommerceV1StoreTaxModelUpdateRequest.md)
+ - [EcommerceV1StoreUpdateRequest](docs/EcommerceV1StoreUpdateRequest.md)
+ - [EcommerceV1TaxSetRateRequest](docs/EcommerceV1TaxSetRateRequest.md)
+ - [EcommerceV1TaxStoreRequest](docs/EcommerceV1TaxStoreRequest.md)
+ - [EcommerceV1TaxTaxRateResource](docs/EcommerceV1TaxTaxRateResource.md)
+ - [EcommerceV1TaxTaxRegionCountry](docs/EcommerceV1TaxTaxRegionCountry.md)
+ - [EcommerceV1TaxTaxRegionCountryListResource](docs/EcommerceV1TaxTaxRegionCountryListResource.md)
+ - [EcommerceV1TaxTaxRegionCountryResource](docs/EcommerceV1TaxTaxRegionCountryResource.md)
+ - [EcommerceV1TaxTaxRegionCreationResource](docs/EcommerceV1TaxTaxRegionCreationResource.md)
+ - [EcommerceV1TaxTaxRegionListResource](docs/EcommerceV1TaxTaxRegionListResource.md)
+ - [EcommerceV1TaxTaxRegionResource](docs/EcommerceV1TaxTaxRegionResource.md)
+ - [EcommerceV1TaxTaxRegionResponseResource](docs/EcommerceV1TaxTaxRegionResponseResource.md)
+ - [EcommerceV1TaxUpdateRequest](docs/EcommerceV1TaxUpdateRequest.md)
  - [EcommerceV1VariantBatchUpdateVariantsRequest](docs/EcommerceV1VariantBatchUpdateVariantsRequest.md)
  - [EcommerceV1VariantBatchUpdateVariantsRequestVariantsInner](docs/EcommerceV1VariantBatchUpdateVariantsRequestVariantsInner.md)
  - [EcommerceV1VariantBatchUpdateVariantsRequestVariantsInnerPricesInner](docs/EcommerceV1VariantBatchUpdateVariantsRequestVariantsInnerPricesInner.md)
@@ -885,20 +1053,34 @@ Class | Method | HTTP request | Description
  - [EcommerceV1VariantVariantResource](docs/EcommerceV1VariantVariantResource.md)
  - [EcommerceV1VariantVariantResourceOptionsInner](docs/EcommerceV1VariantVariantResourceOptionsInner.md)
  - [EcommerceV1VariantVariantResponseResource](docs/EcommerceV1VariantVariantResponseResource.md)
+ - [EcommerceV1WebhookSendTestRequest](docs/EcommerceV1WebhookSendTestRequest.md)
  - [EcommerceV1WebhookStoreRequest](docs/EcommerceV1WebhookStoreRequest.md)
  - [EcommerceV1WebhookUpdateRequest](docs/EcommerceV1WebhookUpdateRequest.md)
  - [EcommerceV1WebhookWebhookCreationResource](docs/EcommerceV1WebhookWebhookCreationResource.md)
+ - [EcommerceV1WebhookWebhookDeliveryAttemptResource](docs/EcommerceV1WebhookWebhookDeliveryAttemptResource.md)
+ - [EcommerceV1WebhookWebhookDeliveryDetailResource](docs/EcommerceV1WebhookWebhookDeliveryDetailResource.md)
+ - [EcommerceV1WebhookWebhookDeliveryDetailResourceDelivery](docs/EcommerceV1WebhookWebhookDeliveryDetailResourceDelivery.md)
+ - [EcommerceV1WebhookWebhookDeliveryResource](docs/EcommerceV1WebhookWebhookDeliveryResource.md)
  - [EcommerceV1WebhookWebhookEndpointResource](docs/EcommerceV1WebhookWebhookEndpointResource.md)
+ - [EcommerceV1WebhookWebhookEnvelopeResource](docs/EcommerceV1WebhookWebhookEnvelopeResource.md)
+ - [EcommerceV1WebhookWebhookEventPayloadResource](docs/EcommerceV1WebhookWebhookEventPayloadResource.md)
  - [EcommerceV1WebhookWebhookListResource](docs/EcommerceV1WebhookWebhookListResource.md)
  - [EcommerceV1WebhookWebhookResource](docs/EcommerceV1WebhookWebhookResource.md)
+ - [EcommerceV1WebhookWebhookSampleListResource](docs/EcommerceV1WebhookWebhookSampleListResource.md)
  - [EcommerceV1WebhookWebhookSecretResource](docs/EcommerceV1WebhookWebhookSecretResource.md)
+ - [EcommerceV1WebhookWebhookTestResource](docs/EcommerceV1WebhookWebhookTestResource.md)
+ - [EcommerceV1WebhookWebhookTestResourceTest](docs/EcommerceV1WebhookWebhookTestResourceTest.md)
  - [GPUV1ExposedServiceExposedServiceResource](docs/GPUV1ExposedServiceExposedServiceResource.md)
  - [GPUV1ExposedServiceStoreRequest](docs/GPUV1ExposedServiceStoreRequest.md)
  - [GPUV1InstanceCredentialsResource](docs/GPUV1InstanceCredentialsResource.md)
  - [GPUV1InstanceInstanceListResource](docs/GPUV1InstanceInstanceListResource.md)
  - [GPUV1InstanceInstanceResource](docs/GPUV1InstanceInstanceResource.md)
  - [GPUV1InstanceStoreRequest](docs/GPUV1InstanceStoreRequest.md)
+ - [GPUV1LlmInstanceStoreRequest](docs/GPUV1LlmInstanceStoreRequest.md)
+ - [GPUV1LlmModelLlmModelResource](docs/GPUV1LlmModelLlmModelResource.md)
  - [GPUV1LlmModelVariantLlmModelVariantResource](docs/GPUV1LlmModelVariantLlmModelVariantResource.md)
+ - [GPUV1LlmModelVariantPoolGroupResource](docs/GPUV1LlmModelVariantPoolGroupResource.md)
+ - [GPUV1LlmModelVariantResource](docs/GPUV1LlmModelVariantResource.md)
  - [GPUV1MetricsMetricsResource](docs/GPUV1MetricsMetricsResource.md)
  - [GPUV1OsTemplateOsTemplateResource](docs/GPUV1OsTemplateOsTemplateResource.md)
  - [GPUV1PoolPoolInstanceResource](docs/GPUV1PoolPoolInstanceResource.md)
@@ -921,6 +1103,7 @@ Class | Method | HTTP request | Description
  - [HorizonsV1WebsitesWebsiteUrlResource](docs/HorizonsV1WebsitesWebsiteUrlResource.md)
  - [HostingListAccountDatabasesV1200Response](docs/HostingListAccountDatabasesV1200Response.md)
  - [HostingListGitAutoDeploymentsV1200Response](docs/HostingListGitAutoDeploymentsV1200Response.md)
+ - [HostingListMalwareFilesV1200Response](docs/HostingListMalwareFilesV1200Response.md)
  - [HostingListNodeJSBuildsV1200Response](docs/HostingListNodeJSBuildsV1200Response.md)
  - [HostingListOrdersV1200Response](docs/HostingListOrdersV1200Response.md)
  - [HostingListServiceNoticesV1200Response](docs/HostingListServiceNoticesV1200Response.md)
@@ -929,6 +1112,10 @@ Class | Method | HTTP request | Description
  - [HostingV1BackupsBackupRequestResource](docs/HostingV1BackupsBackupRequestResource.md)
  - [HostingV1BackupsBackupRestoreResource](docs/HostingV1BackupsBackupRestoreResource.md)
  - [HostingV1BackupsBackupRestoreStepResource](docs/HostingV1BackupsBackupRestoreStepResource.md)
+ - [HostingV1BackupsBackupSnapshotResource](docs/HostingV1BackupsBackupSnapshotResource.md)
+ - [HostingV1BackupsRestoreDatabaseRequest](docs/HostingV1BackupsRestoreDatabaseRequest.md)
+ - [HostingV1BackupsRestoreFilesRequest](docs/HostingV1BackupsRestoreFilesRequest.md)
+ - [HostingV1BackupsStartedBackupRestoreResource](docs/HostingV1BackupsStartedBackupRestoreResource.md)
  - [HostingV1CacheCacheStatusResource](docs/HostingV1CacheCacheStatusResource.md)
  - [HostingV1CacheToggleCacheRequest](docs/HostingV1CacheToggleCacheRequest.md)
  - [HostingV1CacheToggleCachelessModeRequest](docs/HostingV1CacheToggleCachelessModeRequest.md)
@@ -987,6 +1174,8 @@ Class | Method | HTTP request | Description
  - [HostingV1JobsAcceptedJobResource](docs/HostingV1JobsAcceptedJobResource.md)
  - [HostingV1JobsJobResource](docs/HostingV1JobsJobResource.md)
  - [HostingV1JobsJobResourceError](docs/HostingV1JobsJobResourceError.md)
+ - [HostingV1MalwareMalwareFileResource](docs/HostingV1MalwareMalwareFileResource.md)
+ - [HostingV1MalwareMalwareOverviewResource](docs/HostingV1MalwareMalwareOverviewResource.md)
  - [HostingV1NodeJsBuildAnalysisResource](docs/HostingV1NodeJsBuildAnalysisResource.md)
  - [HostingV1NodeJsBuildLogsResource](docs/HostingV1NodeJsBuildLogsResource.md)
  - [HostingV1NodeJsBuildOptionsResource](docs/HostingV1NodeJsBuildOptionsResource.md)
@@ -1032,10 +1221,15 @@ Class | Method | HTTP request | Description
  - [HostingV1RedirectsDeleteRedirectRequest](docs/HostingV1RedirectsDeleteRedirectRequest.md)
  - [HostingV1RedirectsRedirectResource](docs/HostingV1RedirectsRedirectResource.md)
  - [HostingV1ServiceNoticesServiceNoticeResource](docs/HostingV1ServiceNoticesServiceNoticeResource.md)
+ - [HostingV1SshAddSshKeyRequest](docs/HostingV1SshAddSshKeyRequest.md)
+ - [HostingV1SshDeleteSshKeyRequest](docs/HostingV1SshDeleteSshKeyRequest.md)
+ - [HostingV1SshSshKeyResource](docs/HostingV1SshSshKeyResource.md)
+ - [HostingV1SshSshStatusResource](docs/HostingV1SshSshStatusResource.md)
  - [HostingV1SslSslStatusResource](docs/HostingV1SslSslStatusResource.md)
  - [HostingV1SslToggleHttpsRedirectRequest](docs/HostingV1SslToggleHttpsRedirectRequest.md)
  - [HostingV1WebsitesCreateWebsiteRequest](docs/HostingV1WebsitesCreateWebsiteRequest.md)
  - [HostingV1WebsitesDeployArchiveRequest](docs/HostingV1WebsitesDeployArchiveRequest.md)
+ - [HostingV1WebsitesErrorLogsResource](docs/HostingV1WebsitesErrorLogsResource.md)
  - [HostingV1WebsitesWebsiteResource](docs/HostingV1WebsitesWebsiteResource.md)
  - [InlineObject](docs/InlineObject.md)
  - [InlineObject1](docs/InlineObject1.md)
@@ -1066,6 +1260,8 @@ Class | Method | HTTP request | Description
  - [MailV1AutorepliesAutoreplyResource](docs/MailV1AutorepliesAutoreplyResource.md)
  - [MailV1CatchallsCatchallMailboxResource](docs/MailV1CatchallsCatchallMailboxResource.md)
  - [MailV1CatchallsCatchallResource](docs/MailV1CatchallsCatchallResource.md)
+ - [MailV1DomainsDomainOwnershipResource](docs/MailV1DomainsDomainOwnershipResource.md)
+ - [MailV1DomainsDomainOwnershipTxtRecordResource](docs/MailV1DomainsDomainOwnershipTxtRecordResource.md)
  - [MailV1ForwardersForwarderMailboxResource](docs/MailV1ForwardersForwarderMailboxResource.md)
  - [MailV1ForwardersForwarderResource](docs/MailV1ForwardersForwarderResource.md)
  - [MailV1LogsAccessAccessLogResource](docs/MailV1LogsAccessAccessLogResource.md)
@@ -1090,9 +1286,11 @@ Class | Method | HTTP request | Description
  - [MailV1SchemaCreateForwarderRequestSchema](docs/MailV1SchemaCreateForwarderRequestSchema.md)
  - [MailV1SchemaCreateMailboxRequestSchema](docs/MailV1SchemaCreateMailboxRequestSchema.md)
  - [MailV1SchemaCreateWebhookRequestSchema](docs/MailV1SchemaCreateWebhookRequestSchema.md)
+ - [MailV1SchemaSetupOrderRequestSchema](docs/MailV1SchemaSetupOrderRequestSchema.md)
  - [MailV1SchemaUpdateForwarderKeepCopyRequestSchema](docs/MailV1SchemaUpdateForwarderKeepCopyRequestSchema.md)
  - [MailV1SchemaUpdateWebhookRequestSchema](docs/MailV1SchemaUpdateWebhookRequestSchema.md)
  - [MailV1SchemaUpsertAutoreplyRequestSchema](docs/MailV1SchemaUpsertAutoreplyRequestSchema.md)
+ - [MailV1SchemaVerifyDomainOwnershipRequestSchema](docs/MailV1SchemaVerifyDomainOwnershipRequestSchema.md)
  - [MailV1WebhooksWebhookCreatedResource](docs/MailV1WebhooksWebhookCreatedResource.md)
  - [MailV1WebhooksWebhookDeliveryLogResource](docs/MailV1WebhooksWebhookDeliveryLogResource.md)
  - [MailV1WebhooksWebhookMailboxResource](docs/MailV1WebhooksWebhookMailboxResource.md)
@@ -1109,6 +1307,7 @@ Class | Method | HTTP request | Description
  - [ManagedAppsV1ApplicationLogResource](docs/ManagedAppsV1ApplicationLogResource.md)
  - [ManagedAppsV1ApplicationRunActionRequest](docs/ManagedAppsV1ApplicationRunActionRequest.md)
  - [ManagedAppsV1ApplicationSaveSettingsRequest](docs/ManagedAppsV1ApplicationSaveSettingsRequest.md)
+ - [ManagedAppsV1BackupBackupResource](docs/ManagedAppsV1BackupBackupResource.md)
  - [ManagedAppsV1CatalogCatalogApplicationDetailsResource](docs/ManagedAppsV1CatalogCatalogApplicationDetailsResource.md)
  - [ManagedAppsV1CatalogCatalogApplicationResource](docs/ManagedAppsV1CatalogCatalogApplicationResource.md)
  - [ManagedAppsV1CatalogCatalogApplicationSummaryResource](docs/ManagedAppsV1CatalogCatalogApplicationSummaryResource.md)
@@ -1127,13 +1326,13 @@ Class | Method | HTTP request | Description
  - [ManagedAppsV1SshKeyStoreRequest](docs/ManagedAppsV1SshKeyStoreRequest.md)
  - [ManagedAppsV1VirtualMachineDomainResource](docs/ManagedAppsV1VirtualMachineDomainResource.md)
  - [ManagedAppsV1VirtualMachineMetricsRequest](docs/ManagedAppsV1VirtualMachineMetricsRequest.md)
+ - [ManagedAppsV1VirtualMachineRecreateInDataCenterRequest](docs/ManagedAppsV1VirtualMachineRecreateInDataCenterRequest.md)
  - [ManagedAppsV1VirtualMachineRecreateRequest](docs/ManagedAppsV1VirtualMachineRecreateRequest.md)
  - [ManagedAppsV1VirtualMachineRootPasswordUpdateRequest](docs/ManagedAppsV1VirtualMachineRootPasswordUpdateRequest.md)
  - [ManagedAppsV1VirtualMachineSetupRequest](docs/ManagedAppsV1VirtualMachineSetupRequest.md)
  - [ManagedAppsV1VirtualMachineVirtualMachineResource](docs/ManagedAppsV1VirtualMachineVirtualMachineResource.md)
  - [ReachListAutomationsV1200Response](docs/ReachListAutomationsV1200Response.md)
  - [ReachListCampaignsV1200Response](docs/ReachListCampaignsV1200Response.md)
- - [ReachListContactsV1200Response](docs/ReachListContactsV1200Response.md)
  - [ReachListFormsV1200Response](docs/ReachListFormsV1200Response.md)
  - [ReachListProfileContactsV1200Response](docs/ReachListProfileContactsV1200Response.md)
  - [ReachListProfileSegmentContactsV1200Response](docs/ReachListProfileSegmentContactsV1200Response.md)
@@ -1141,6 +1340,10 @@ Class | Method | HTTP request | Description
  - [ReachV1AutomationsAutomationEventsResource](docs/ReachV1AutomationsAutomationEventsResource.md)
  - [ReachV1AutomationsAutomationResource](docs/ReachV1AutomationsAutomationResource.md)
  - [ReachV1AutomationsStepsAutomationStepResource](docs/ReachV1AutomationsStepsAutomationStepResource.md)
+ - [ReachV1AutomationsStepsStoreRequest](docs/ReachV1AutomationsStepsStoreRequest.md)
+ - [ReachV1AutomationsStepsUpdateRequest](docs/ReachV1AutomationsStepsUpdateRequest.md)
+ - [ReachV1AutomationsStoreRequest](docs/ReachV1AutomationsStoreRequest.md)
+ - [ReachV1AutomationsUpdateStatusRequest](docs/ReachV1AutomationsUpdateStatusRequest.md)
  - [ReachV1CampaignsCampaignDeliveryResource](docs/ReachV1CampaignsCampaignDeliveryResource.md)
  - [ReachV1CampaignsCampaignDetailsResource](docs/ReachV1CampaignsCampaignDetailsResource.md)
  - [ReachV1CampaignsCampaignResource](docs/ReachV1CampaignsCampaignResource.md)
@@ -1154,17 +1357,14 @@ Class | Method | HTTP request | Description
  - [ReachV1ContactsBulkStoreRequestContactsInner](docs/ReachV1ContactsBulkStoreRequestContactsInner.md)
  - [ReachV1ContactsBulkStoreRequestContactsInnerFieldsInner](docs/ReachV1ContactsBulkStoreRequestContactsInnerFieldsInner.md)
  - [ReachV1ContactsContactDetailsResource](docs/ReachV1ContactsContactDetailsResource.md)
- - [ReachV1ContactsContactResource](docs/ReachV1ContactsContactResource.md)
  - [ReachV1ContactsFieldsContactFieldOptionResource](docs/ReachV1ContactsFieldsContactFieldOptionResource.md)
  - [ReachV1ContactsFieldsContactFieldResource](docs/ReachV1ContactsFieldsContactFieldResource.md)
  - [ReachV1ContactsFieldsContactFieldValueResource](docs/ReachV1ContactsFieldsContactFieldValueResource.md)
  - [ReachV1ContactsFieldsStoreRequest](docs/ReachV1ContactsFieldsStoreRequest.md)
  - [ReachV1ContactsFieldsUpdateRequest](docs/ReachV1ContactsFieldsUpdateRequest.md)
  - [ReachV1ContactsFieldsUpdateRequestOptionsInner](docs/ReachV1ContactsFieldsUpdateRequestOptionsInner.md)
- - [ReachV1ContactsGroupsContactGroupResource](docs/ReachV1ContactsGroupsContactGroupResource.md)
  - [ReachV1ContactsProfileContactResource](docs/ReachV1ContactsProfileContactResource.md)
  - [ReachV1ContactsProfileContactUpdateResource](docs/ReachV1ContactsProfileContactUpdateResource.md)
- - [ReachV1ContactsSegmentsContactSegmentResource](docs/ReachV1ContactsSegmentsContactSegmentResource.md)
  - [ReachV1ContactsSegmentsProfileFilterContactsRequest](docs/ReachV1ContactsSegmentsProfileFilterContactsRequest.md)
  - [ReachV1ContactsSegmentsProfileFilterContactsRequestConditionsInner](docs/ReachV1ContactsSegmentsProfileFilterContactsRequestConditionsInner.md)
  - [ReachV1ContactsSegmentsProfileStoreRequest](docs/ReachV1ContactsSegmentsProfileStoreRequest.md)
@@ -1177,9 +1377,6 @@ Class | Method | HTTP request | Description
  - [ReachV1ContactsSegmentsSegmentListItemResource](docs/ReachV1ContactsSegmentsSegmentListItemResource.md)
  - [ReachV1ContactsSegmentsSegmentResource](docs/ReachV1ContactsSegmentsSegmentResource.md)
  - [ReachV1ContactsSegmentsSegmentationContactResource](docs/ReachV1ContactsSegmentsSegmentationContactResource.md)
- - [ReachV1ContactsSegmentsStoreRequest](docs/ReachV1ContactsSegmentsStoreRequest.md)
- - [ReachV1ContactsSegmentsStoreRequestConditionsInner](docs/ReachV1ContactsSegmentsStoreRequestConditionsInner.md)
- - [ReachV1ContactsSegmentsStoreRequestConditionsInnerValue](docs/ReachV1ContactsSegmentsStoreRequestConditionsInnerValue.md)
  - [ReachV1ContactsStoreRequest](docs/ReachV1ContactsStoreRequest.md)
  - [ReachV1ContactsTagsManageContactsRequest](docs/ReachV1ContactsTagsManageContactsRequest.md)
  - [ReachV1ContactsTagsStoreRequest](docs/ReachV1ContactsTagsStoreRequest.md)
@@ -1188,6 +1385,8 @@ Class | Method | HTTP request | Description
  - [ReachV1ContactsUpdateRequest](docs/ReachV1ContactsUpdateRequest.md)
  - [ReachV1FormsAssignTagsRequest](docs/ReachV1FormsAssignTagsRequest.md)
  - [ReachV1FormsFormDetailsResource](docs/ReachV1FormsFormDetailsResource.md)
+ - [ReachV1FormsFormEmbedResource](docs/ReachV1FormsFormEmbedResource.md)
+ - [ReachV1FormsFormFieldResource](docs/ReachV1FormsFormFieldResource.md)
  - [ReachV1FormsFormResource](docs/ReachV1FormsFormResource.md)
  - [ReachV1FormsFormTagResource](docs/ReachV1FormsFormTagResource.md)
  - [ReachV1FormsFormTemplateDetailsResource](docs/ReachV1FormsFormTemplateDetailsResource.md)
@@ -1205,8 +1404,16 @@ Class | Method | HTTP request | Description
  - [ReachV1ProfilesDomainsDnsRecordStatusActualInner](docs/ReachV1ProfilesDomainsDnsRecordStatusActualInner.md)
  - [ReachV1ProfilesDomainsDnsRecordStatusSuggestedInner](docs/ReachV1ProfilesDomainsDnsRecordStatusSuggestedInner.md)
  - [ReachV1ProfilesDomainsDnsStatusResource](docs/ReachV1ProfilesDomainsDnsStatusResource.md)
+ - [ReachV1ProfilesDomainsDomainVerificationResource](docs/ReachV1ProfilesDomainsDomainVerificationResource.md)
+ - [ReachV1ProfilesDomainsDomainVerificationResourceVerificationsInner](docs/ReachV1ProfilesDomainsDomainVerificationResourceVerificationsInner.md)
  - [ReachV1ProfilesDomainsSendingDomainResource](docs/ReachV1ProfilesDomainsSendingDomainResource.md)
+ - [ReachV1ProfilesDomainsSpfFindingResource](docs/ReachV1ProfilesDomainsSpfFindingResource.md)
+ - [ReachV1ProfilesDomainsSpfStatusResource](docs/ReachV1ProfilesDomainsSpfStatusResource.md)
+ - [ReachV1ProfilesDomainsSpfTreeNodeResource](docs/ReachV1ProfilesDomainsSpfTreeNodeResource.md)
+ - [ReachV1ProfilesDomainsSpfTreeNodeResourceMechanismsInner](docs/ReachV1ProfilesDomainsSpfTreeNodeResourceMechanismsInner.md)
  - [ReachV1ProfilesDomainsSuspendedSenderEmailResource](docs/ReachV1ProfilesDomainsSuspendedSenderEmailResource.md)
+ - [ReachV1ProfilesDomainsUpdateRequest](docs/ReachV1ProfilesDomainsUpdateRequest.md)
+ - [ReachV1ProfilesDomainsVerificationsResource](docs/ReachV1ProfilesDomainsVerificationsResource.md)
  - [ReachV1ProfilesFeaturesPlanFeatureResource](docs/ReachV1ProfilesFeaturesPlanFeatureResource.md)
  - [ReachV1ProfilesPlanLimitUsageResource](docs/ReachV1ProfilesPlanLimitUsageResource.md)
  - [ReachV1ProfilesPlanLimitsResource](docs/ReachV1ProfilesPlanLimitsResource.md)
@@ -1229,8 +1436,11 @@ Class | Method | HTTP request | Description
  - [ReachV1WebsitesWordPressDisconnectRequest](docs/ReachV1WebsitesWordPressDisconnectRequest.md)
  - [VPSV1ActionActionResource](docs/VPSV1ActionActionResource.md)
  - [VPSV1ActionListResponse](docs/VPSV1ActionListResponse.md)
+ - [VPSV1ActionOngoingActionDetailsResource](docs/VPSV1ActionOngoingActionDetailsResource.md)
+ - [VPSV1ActionOngoingActionResource](docs/VPSV1ActionOngoingActionResource.md)
  - [VPSV1BackupBackupResource](docs/VPSV1BackupBackupResource.md)
  - [VPSV1BackupListResponse](docs/VPSV1BackupListResponse.md)
+ - [VPSV1CpuUsageProcessCpuUsageProcessResource](docs/VPSV1CpuUsageProcessCpuUsageProcessResource.md)
  - [VPSV1DataCenterDataCenterResource](docs/VPSV1DataCenterDataCenterResource.md)
  - [VPSV1DockerManagerContainerPortResource](docs/VPSV1DockerManagerContainerPortResource.md)
  - [VPSV1DockerManagerContainerResource](docs/VPSV1DockerManagerContainerResource.md)
@@ -1247,8 +1457,6 @@ Class | Method | HTTP request | Description
  - [VPSV1FirewallStoreRequest](docs/VPSV1FirewallStoreRequest.md)
  - [VPSV1IPAddressIPAddressResource](docs/VPSV1IPAddressIPAddressResource.md)
  - [VPSV1MalwareMetricsResource](docs/VPSV1MalwareMetricsResource.md)
- - [VPSV1MetricsMetricsCollection](docs/VPSV1MetricsMetricsCollection.md)
- - [VPSV1MetricsMetricsResource](docs/VPSV1MetricsMetricsResource.md)
  - [VPSV1PostInstallScriptListResponse](docs/VPSV1PostInstallScriptListResponse.md)
  - [VPSV1PostInstallScriptPostInstallScriptResource](docs/VPSV1PostInstallScriptPostInstallScriptResource.md)
  - [VPSV1PostInstallScriptStoreRequest](docs/VPSV1PostInstallScriptStoreRequest.md)
@@ -1298,6 +1506,7 @@ Class | Method | HTTP request | Description
  - [WordPressV1InstallationsInstallWordPressRequestCredentials](docs/WordPressV1InstallationsInstallWordPressRequestCredentials.md)
  - [WordPressV1InstallationsInstallWordPressRequestDatabase](docs/WordPressV1InstallationsInstallWordPressRequestDatabase.md)
  - [WordPressV1InstallationsJwtTokenResource](docs/WordPressV1InstallationsJwtTokenResource.md)
+ - [WordPressV1InstallationsSiteUrlResource](docs/WordPressV1InstallationsSiteUrlResource.md)
  - [WordPressV1InstallationsUpdateInstallationRequest](docs/WordPressV1InstallationsUpdateInstallationRequest.md)
  - [WordPressV1InstallationsUpdateResource](docs/WordPressV1InstallationsUpdateResource.md)
  - [WordPressV1InstallationsVersionResource](docs/WordPressV1InstallationsVersionResource.md)

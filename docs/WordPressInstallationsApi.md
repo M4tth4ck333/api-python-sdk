@@ -13,7 +13,9 @@ Method | HTTP request | Description
 [**install_word_press_v1**](WordPressInstallationsApi.md#install_word_press_v1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/installations | Install WordPress
 [**list_available_word_press_core_updates_v1**](WordPressInstallationsApi.md#list_available_word_press_core_updates_v1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/updates | List available WordPress core updates
 [**list_word_press_installations_v1**](WordPressInstallationsApi.md#list_word_press_installations_v1) | **GET** /api/hosting/v1/wordpress/installations | List WordPress installations
+[**reset_word_press_site_urlv1**](WordPressInstallationsApi.md#reset_word_press_site_urlv1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset | Reset WordPress site URL
 [**show_word_press_core_version_v1**](WordPressInstallationsApi.md#show_word_press_core_version_v1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/version | Show WordPress core version
+[**show_word_press_site_urlv1**](WordPressInstallationsApi.md#show_word_press_site_urlv1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url | Show WordPress site URL
 [**update_word_press_core_v1**](WordPressInstallationsApi.md#update_word_press_core_v1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/update | Update WordPress core
 
 
@@ -22,9 +24,14 @@ Method | HTTP request | Description
 
 Check if WordPress installations are valid
 
-Check whether one or more WordPress installations are valid and working
-correctly. Detects broken installations caused by missing files, broken
-plugins, themes and similar issues.
+Check whether one or more WordPress installations are valid. An installation
+is valid when WordPress core is intact: its files are present and WordPress
+loads with plugins and themes skipped.
+
+An error in a plugin or theme does not make an installation invalid, so a
+website that answers with an error can still be valid. To look for such an
+error, read the website's error log with
+GET /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs.
 
 Provide the WordPress installation (software) identifiers in the body. They
 can be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
@@ -51,7 +58,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressInstallationsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     word_press_v1_installations_check_is_valid_request = hostinger_api.WordPressV1InstallationsCheckIsValidRequest() # WordPressV1InstallationsCheckIsValidRequest | 
 
     try:
@@ -70,7 +77,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **word_press_v1_installations_check_is_valid_request** | [**WordPressV1InstallationsCheckIsValidRequest**](WordPressV1InstallationsCheckIsValidRequest.md)|  | 
 
 ### Return type
@@ -132,7 +139,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressInstallationsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
     word_press_v1_installations_delete_installation_request = hostinger_api.WordPressV1InstallationsDeleteInstallationRequest() # WordPressV1InstallationsDeleteInstallationRequest | 
 
@@ -152,7 +159,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
  **word_press_v1_installations_delete_installation_request** | [**WordPressV1InstallationsDeleteInstallationRequest**](WordPressV1InstallationsDeleteInstallationRequest.md)|  | 
 
@@ -223,7 +230,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressInstallationsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
     word_press_v1_installations_delete_installation_request = hostinger_api.WordPressV1InstallationsDeleteInstallationRequest() # WordPressV1InstallationsDeleteInstallationRequest | 
 
@@ -243,7 +250,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
  **word_press_v1_installations_delete_installation_request** | [**WordPressV1InstallationsDeleteInstallationRequest**](WordPressV1InstallationsDeleteInstallationRequest.md)|  | 
 
@@ -303,7 +310,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressInstallationsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
 
     try:
         # Detect WordPress installations
@@ -321,7 +328,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
 
 ### Return type
 
@@ -377,7 +384,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressInstallationsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
 
     try:
@@ -396,7 +403,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
 
 ### Return type
@@ -456,7 +463,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressInstallationsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     domain = 'mydomain.tld' # str | Domain name
     word_press_v1_installations_import_word_press_request = hostinger_api.WordPressV1InstallationsImportWordPressRequest() # WordPressV1InstallationsImportWordPressRequest | 
 
@@ -476,7 +483,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **domain** | **str**| Domain name | 
  **word_press_v1_installations_import_word_press_request** | [**WordPressV1InstallationsImportWordPressRequest**](WordPressV1InstallationsImportWordPressRequest.md)|  | 
 
@@ -527,10 +534,16 @@ website, including a headless website that already has WordPress or a PocketBase
 backend, is rejected with 422. To replace a PocketBase backend with WordPress, delete
 it first with `Delete PocketBase backend`.
 
-Call GET /api/hosting/v1/wordpress/installations (`wordpress_installations_list`)
-filtered by username and domain before proceeding to check whether WordPress is
-already installed on the target domain/path. If WordPress already exists and
-`overwrite` is false (the default), the async job will fail.
+When `overwrite` is false (the default), the target directory (the document root,
+`directory` inside it, or `cms` for `type: headless`) must be empty: a directory
+holding any file other than Hostinger's placeholder `default.php` is rejected with
+422, with the error under `errors.directory`. A directory that does not exist yet
+counts as empty and is created by the install.
+
+WARNING: `overwrite: true` replaces the directory's existing files, including an
+existing WordPress site, and cannot be undone. Before sending it, check
+GET /api/hosting/v1/wordpress/installations (`wordpress_installations_list`)
+filtered by username and domain to make sure nothing there needs to be kept.
 
 This operation is asynchronous: a successful response only means the install
 job has been queued, not that WordPress is ready. Installation typically
@@ -562,7 +575,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressInstallationsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     word_press_v1_installations_install_word_press_request = hostinger_api.WordPressV1InstallationsInstallWordPressRequest() # WordPressV1InstallationsInstallWordPressRequest | 
 
     try:
@@ -581,7 +594,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **word_press_v1_installations_install_word_press_request** | [**WordPressV1InstallationsInstallWordPressRequest**](WordPressV1InstallationsInstallWordPressRequest.md)|  | 
 
 ### Return type
@@ -638,7 +651,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressInstallationsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
 
     try:
@@ -657,7 +670,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
 
 ### Return type
@@ -726,7 +739,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressInstallationsApi(api_client)
-    username = 'cl_user123' # str | Filter by specific username (optional)
+    username = 'u123456789' # str | Filter by hosting account username (optional)
     domain = 'example.com' # str | Filter by domain name (case-insensitive substring match) (optional)
     ownership = 'owned' # str | Filter by ownership type. Defaults to \"owned\". Use \"all\" to include both owned and managed installations. (optional)
 
@@ -746,7 +759,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**| Filter by specific username | [optional] 
+ **username** | **str**| Filter by hosting account username | [optional] 
  **domain** | **str**| Filter by domain name (case-insensitive substring match) | [optional] 
  **ownership** | **str**| Filter by ownership type. Defaults to \&quot;owned\&quot;. Use \&quot;all\&quot; to include both owned and managed installations. | [optional] 
 
@@ -768,6 +781,98 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Success response |  -  |
+**401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **reset_word_press_site_urlv1**
+> CommonSuccessEmptyResource reset_word_press_site_urlv1(username, software)
+
+Reset WordPress site URL
+
+Resets the site URL of the WordPress installation: `site_url` and `home` are set to the
+domain and directory the installation is registered on. Use it when the site still links to
+another domain, for example after a domain change or a migration. It cannot be undone, so do
+not reset a site that is deliberately served from another domain. A disabled (suspended)
+account is refused.
+
+When the old address is on another domain, it is also replaced across the database of the
+site. When the old address is on the domain of the installation and only its directory
+differs, the database content is left as it is. Nothing changes when neither of the two
+values is a valid URL.
+
+The request is accepted and the reset runs afterwards; no result is returned. Confirm it
+after a minute or two with GET /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url:
+`site_url` and `home` then hold the domain and directory of the installation. If they have
+not changed after a few minutes, the reset did not apply and can be run again. That
+operation confirms the two values only: the database content is replaced after them and the
+outcome of that replacement is not reported.
+
+Provide the WordPress installation (software) identifier in the path. It can be obtained
+from GET /api/hosting/v1/wordpress/installations (the `id` field).
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.common_success_empty_resource import CommonSuccessEmptyResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.WordPressInstallationsApi(api_client)
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
+    software = '1232456789' # str | WordPress installation (software) identifier
+
+    try:
+        # Reset WordPress site URL
+        api_response = api_instance.reset_word_press_site_urlv1(username, software)
+        print("The response of WordPressInstallationsApi->reset_word_press_site_urlv1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling WordPressInstallationsApi->reset_word_press_site_urlv1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
+ **software** | **str**| WordPress installation (software) identifier | 
+
+### Return type
+
+[**CommonSuccessEmptyResource**](CommonSuccessEmptyResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success empty response |  -  |
+**422** | Validation error response |  -  |
 **401** | Unauthenticated response |  -  |
 **500** | Error response |  -  |
 
@@ -804,7 +909,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressInstallationsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
 
     try:
@@ -823,12 +928,90 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
 
 ### Return type
 
 [**WordPressV1InstallationsVersionResource**](WordPressV1InstallationsVersionResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **show_word_press_site_urlv1**
+> WordPressV1InstallationsSiteUrlResource show_word_press_site_urlv1(username, software)
+
+Show WordPress site URL
+
+Returns the addresses the WordPress installation is set to use: `site_url` and `home`.
+Compare both with the domain of the installation to find one that still points to another
+domain, for example after a domain change or a migration. Such an installation can be reset
+with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset.
+
+Provide the WordPress installation (software) identifier in the path. It can be obtained
+from GET /api/hosting/v1/wordpress/installations (the `id` field).
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.word_press_v1_installations_site_url_resource import WordPressV1InstallationsSiteUrlResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.WordPressInstallationsApi(api_client)
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
+    software = '1232456789' # str | WordPress installation (software) identifier
+
+    try:
+        # Show WordPress site URL
+        api_response = api_instance.show_word_press_site_urlv1(username, software)
+        print("The response of WordPressInstallationsApi->show_word_press_site_urlv1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling WordPressInstallationsApi->show_word_press_site_urlv1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
+ **software** | **str**| WordPress installation (software) identifier | 
+
+### Return type
+
+[**WordPressV1InstallationsSiteUrlResource**](WordPressV1InstallationsSiteUrlResource.md)
 
 ### Authorization
 
@@ -888,7 +1071,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressInstallationsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
     word_press_v1_installations_update_installation_request = hostinger_api.WordPressV1InstallationsUpdateInstallationRequest() # WordPressV1InstallationsUpdateInstallationRequest | 
 
@@ -908,7 +1091,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
  **word_press_v1_installations_update_installation_request** | [**WordPressV1InstallationsUpdateInstallationRequest**](WordPressV1InstallationsUpdateInstallationRequest.md)|  | 
 
